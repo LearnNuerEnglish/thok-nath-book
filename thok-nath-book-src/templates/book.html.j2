@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ book_title }} — {{ book_subtitle }}</title>
+<style>
+{{ css }}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="book-page" data-matter="front">
+  <div class="cover-page">
+    <div>
+      <div class="cover-mark">KG</div>
+      <div class="cover-kicker">English &amp; Nuer · Language Course</div>
+      <h1 class="cover-title">{{ book_title }}<br><em>{{ book_subtitle }}</em></h1>
+      <p class="cover-subtitle">A conversational course in four units — thirty lessons of everyday dialogue, discussion, and sentence practice.</p>
+      {% if author %}<p class="cover-author">by {{ author }}</p>{% endif %}
+    </div>
+    <div class="cover-footer">
+      <span>Thok Nath</span>
+      <span><strong>{{ units|length }}</strong> Units &nbsp;·&nbsp; <strong>{{ total_lessons }}</strong> Lessons</span>
+    </div>
+    {% if copyright_year and copyright_holder %}
+    <div class="cover-copyright">© {{ copyright_year }} {{ copyright_holder }}. All rights reserved.</div>
+    {% endif %}
+  </div>
+  <div class="page-footer-preview"><span>{{ footer }}</span><span>Cover</span></div>
+</div>
+
+{% if author or copyright_notice %}
+<!-- ============ TITLE / COPYRIGHT PAGE ============ -->
+<div class="book-page" data-matter="front">
+  <div class="title-page">
+    <div class="title-page-top">
+      <h1 class="title-page-title">{{ book_title }}</h1>
+      <p class="title-page-subtitle">{{ book_subtitle }}</p>
+      {% if author %}<p class="title-page-author">Written by {{ author }}</p>{% endif %}
+      {% if edition %}<p class="title-page-edition">{{ edition }}</p>{% endif %}
+    </div>
+    <div class="title-page-bottom">
+      {% if copyright_year and copyright_holder %}
+      <p class="title-page-copyright-line">© {{ copyright_year }} {{ copyright_holder }}. All rights reserved.</p>
+      {% endif %}
+      {% if copyright_notice %}
+      <p class="title-page-notice">{{ copyright_notice }}</p>
+      {% endif %}
+      <p class="title-page-imprint">{{ footer }}</p>
+    </div>
+  </div>
+  <div class="page-footer-preview"><span>{{ footer }}</span><span>Imprint</span></div>
+</div>
+{% endif %}
+
+<!-- ============ TABLE OF CONTENTS ============ -->
+<div class="book-page" data-matter="front">
+  <div class="toc-page">
+    <h1>Contents</h1>
+    <p class="toc-lede">Every unit opens with a full lesson, then continues with focused dialogues, discussion prompts, and sentence patterns.</p>
+    {% for unit in units %}
+    <div class="toc-unit">
+      <div class="toc-unit-head"><span class="n">{{ unit.number }}</span> Unit {{ unit.number }}: {{ unit.title }}</div>
+      {% for lesson in unit.lessons %}
+      <div class="toc-row">
+        <span class="num">{{ '%02d'|format(lesson.number) }}</span>
+        <span>{{ lesson.title }}</span>
+        <span class="dots"></span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="page-footer-preview"><span>{{ footer }}</span><span>Contents</span></div>
+</div>
+
+{% for unit in units %}
+<!-- ============ UNIT {{ unit.number }} OPENER ============ -->
+<div class="book-page" data-matter="body">
+  <div class="unit-opener">
+    <div class="unit-eyebrow">Unit {{ unit.number }} of {{ units|length }}</div>
+    <div class="unit-number">{{ '%02d'|format(unit.number) }}</div>
+    <h1 class="unit-name">{{ unit.title }}</h1>
+    {% if unit.local_title %}<p class="unit-local">{{ unit.local_title }}</p>{% endif %}
+    <div class="unit-lesson-list">
+      {% for lesson in unit.lessons %}
+      <span class="unit-lesson-chip"><b>{{ '%02d'|format(lesson.number) }}</b>{{ lesson.title }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="page-footer-preview"><span>{{ footer }}</span><span>Unit {{ unit.number }}</span></div>
+</div>
+
+{% for lesson in unit.lessons %}
+<!-- ============ LESSON {{ lesson.number }} ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit {{ unit.number }}</span>
+      <h2 class="lesson-title">{{ lesson.title }}{% if lesson.emoji %} {{ lesson.emoji }}{% endif %}</h2>
+    </div>
+    <span class="lesson-badge">Lesson {{ '%02d'|format(lesson.number) }}</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+    {% if lesson.dialogues %}
+      {% for dlg in lesson.dialogues %}
+      <div class="dialogue-group">
+        {% if dlg.title %}<div class="dialogue-subtitle">{{ dlg.title }}</div>{% endif %}
+        <div class="chat">
+          {% for ex in dlg.exchanges %}
+          <div class="bubble-row side-{{ ex.side }}">
+            <div class="bubble-name">{{ ex.s }}</div>
+            <div class="bubble">
+              <p class="d-en">{{ ex.en }}</p>
+              <p class="d-nu">{{ ex.nu }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-note">No dialogue recorded for this lesson — see sentence patterns below.</div>
+    {% endif %}
+  </section>
+
+  {% if lesson.discussion %}
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      {% for q in lesson.discussion %}
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">{{ q.en }}</span>
+          <span class="q-nu">{{ q.nu }}</span>
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if lesson.patterns %}
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      {% for p in lesson.patterns %}
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">{{ p.en }}</span>
+          <span class="p-nu">{{ p.nu }}</span>
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if lesson.activity %}
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Class Activity</div>
+    <div class="activity-box">
+      <span class="activity-mark">★</span>
+      <span class="activity-en">{{ lesson.activity.en }}</span>
+      {% if lesson.activity.nu %}<span class="activity-nu">{{ lesson.activity.nu }}</span>{% endif %}
+    </div>
+  </section>
+  {% endif %}
+  <div class="page-footer-preview"><span>{{ footer }}</span><span>Unit {{ unit.number }} · Lesson {{ '%02d'|format(lesson.number) }}</span></div>
+</div>
+{% endfor %}
+{% endfor %}
+
+{% if back_cover %}
+<!-- ============ BACK COVER ============ -->
+<div class="book-page" data-matter="back">
+  <div class="cover-page back-cover-page">
+    <div>
+      <div class="cover-mark">KG</div>
+      <div class="cover-kicker">English &amp; Nuer · Language Course</div>
+      {% if back_cover.blurb %}<p class="back-cover-blurb">{{ back_cover.blurb }}</p>{% endif %}
+      {% if back_cover.about_author %}
+      <div class="back-cover-author-block">
+        <div class="back-cover-author-label">About the Author</div>
+        <p class="back-cover-author-bio">{{ back_cover.about_author }}</p>
+      </div>
+      {% endif %}
+    </div>
+    <div class="cover-footer">
+      <span>Thok Nath</span>
+      <span><strong>{{ units|length }}</strong> Units &nbsp;·&nbsp; <strong>{{ total_lessons }}</strong> Lessons</span>
+    </div>
+    {% if copyright_year and copyright_holder %}
+    <div class="cover-copyright">© {{ copyright_year }} {{ copyright_holder }}. All rights reserved.</div>
+    {% endif %}
+  </div>
+  <div class="page-footer-preview"><span>{{ footer }}</span><span>Back Cover</span></div>
+</div>
+{% endif %}
+
+</body>
+</html>
