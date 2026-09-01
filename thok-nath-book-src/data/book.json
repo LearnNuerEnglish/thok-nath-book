@@ -1,6 +1,6 @@
 {
-  "book_title": "Thok Nath",
-  "book_subtitle": "English Language Learning",
+  "book_title": "Speak Nuer",
+  "book_subtitle": "Learn Nuer through conversation and practice",
   "kicker": "Thok Nath • English Language",
   "author": "Kir Gatdet Reath",
   "edition": "First Edition",
@@ -8,8 +8,8 @@
   "copyright_holder": "Kir Gatdet Reath",
   "copyright_notice": "All rights reserved. No part of this book may be reproduced, distributed, or transmitted in any form or by any means without prior written permission from the author, except for brief quotations in reviews or classroom handouts explicitly permitted by the author.",
   "back_cover": {
-    "blurb": "Thok Nath is a conversational course in Thok Naath (Nuer) for English speakers with no prior background in the language. Across four units and thirty lessons, learners move from everyday life through trips, friendships, and weekend adventures, to everyday fun — through paired dialogue, guided discussion, and hands-on sentence patterns rather than rote memorization.",
-    "about_author": "Kir Gatdet Reath is a native speaker and teacher of Thok Naath (Nuer), writing Thok Nath to give English-speaking learners a clear, structured path into the language."
+    "blurb": "Speak Nuer is a conversational course in Thok Nath (Nuer) for English speakers with no prior background in the language. Across four units and thirty lessons, learners move from everyday life through trips, friendships, and weekend adventures, to everyday fun — through paired dialogue, guided discussion, and hands-on sentence patterns rather than rote memorization.",
+    "about_author": "Kir Gatdet Reath is a native speaker and teacher of Thok Nath (Nuer), writing Thok Nath to give English-speaking learners a clear, structured path into the language."
   },
   "footer": "Thok Nath • English Language Learning",
   "units": [
@@ -30,7 +30,7 @@
                 {"s": "Jock", "side": "a", "en": "How much money do you have?", "nu": "Ji̱n ti̱i̱ kɛ yio̱w da̱ŋ di̱?"},
                 {"s": "Nyagoa", "side": "b", "en": "I have 10 dollars.", "nu": "Ɣän ta̱a̱ kɛ yio̱w da̱ŋ wäl."},
                 {"s": "Jock", "side": "a", "en": "Are you going to buy a lot of candy?", "nu": "Wi̱i̱ kɔk kɛ alawani̱ ti̱ ŋuan?"},
-                {"s": "Nyagoa", "side": "b", "en": "Yes, I am. I want to share my candy with you.", "nu": "Ɣää, wa̱a̱ kɔk. Ɣän göörä ɣöö bä alawani̱ nyuak kɛ ji̱ kɛɛl."},
+                {"s": "Nyagoa", "side": "b", "en": "Yes, I am. I want to share my candy with you.", "nu": "Ɣää, wa̱a̱ kɔk. Ɣän göörä ɣöö bä alawani̱ kä nyuak kɛ ji̱ kɛɛl."},
                 {"s": "Jock", "side": "a", "en": "I like you, Nyagoa. You are nice.", "nu": "Ɣän nhɔakä nyinku Nyagɔaa. Ɛ ji̱n ram mi̱ gɔaa."}
               ]
             }
@@ -320,7 +320,7 @@
                 {"s": "Nyachudier", "side": "a", "en": "Look, Dad! There is a foreigner over there.", "nu": "Nɛnɛ, Guä! Tëë juɔ̱r mi̱a̱ thɔ̱ŋ ɛmi̱."},
                 {"s": "Dad", "side": "b", "en": "I see him, Nyachudier. Go ask him some questions.", "nu": "Nɛn ɣän jɛ, Nyacudiɛɛr. Wër thiec jɛ kɛ thieecni̱."},
                 {"s": "Nyachudier", "side": "a", "en": "No, I am too shy.", "nu": "Ɣëy, ɣän pöcä ɛlɔ̱ŋ."},
-                {"s": "Dad", "side": "b", "en": "Don\u2019t be afraid. We should practice our English.", "nu": "/Cu dual. Bi kɔn rɔ̱ a ŋi̱i̱c kɛ Thok Kawayni̱ dan."},
+                {"s": "Dad", "side": "b", "en": "Don\u2019t be afraid. We should practice our English.", "nu": "/Cu dual. Dee kɔn Thok Kawayni̱ dan a com."},
                 {"s": "Nyachudier", "side": "a", "en": "Ok. What should I ask him?", "nu": "Gɔaaɛ. Ɛŋu dee ɣän ɛ thieec jɛ?"},
                 {"s": "Dad", "side": "b", "en": "Ask him what his name is and where is from. Ask him how old he is and what job he does.", "nu": "Thiec jɛ i̱ cɔal ciöt dɛ i̱di̱ kɛnɛ gua̱a̱th in bëë thi̱n. Thiec jɛ i̱ jɛn tëë run da̱ŋ di̱ kɛnɛ ɣöö ɛ la̱t ŋu min lätdɛ."},
                 {"s": "Nyachudier", "side": "a", "en": "Ok\u2026", "nu": "Gɔaaɛ..."}
@@ -401,7 +401,7 @@
             {"en": "The student has a girlfriend.", "nu": "Ɛn gat duël gɔ̱rä tëë kɛ luum."},
             {"en": "I forget to bring my pencil.", "nu": "La wi̱c dä a ruec kɛ no̱o̱ŋ galamä dä."},
             {"en": "I will sell you a pencil for 10 dollars.", "nu": "Ɣän bä galam kɔak kä ji̱ kɛ yio̱w da̱ŋ wäl."},
-            {"en": "The girls practice English with the foreigner.", "nu": "Kɛn guaar ŋieeckɛ rɔ̱ kɛ Thok Kawaay kɛ ram mi̱ juɔ̱r."},
+            {"en": "The girls practice English with the foreigner.", "nu": "Kɛn guaar cuɔmkɛ Thok Kawaay kɛɛl kɛ ram mi̱ juɔ̱r."},
             {"en": "The man lives in USA, but the woman lives Uganda.", "nu": "Ɛn wut cieŋɛ kä Mɛrkɛm kuɛ la ɣöö ciek cieŋɛ kä Yuganda."},
             {"en": "There is a storm, so I don\u2019t want to play outside.", "nu": "Te ɣɔw kɛ thul, /cä go̱r kɛ ŋar raar."}
           ]
@@ -430,7 +430,7 @@
           "patterns": [
             {"en": "He buys flowers for his girlfriend.", "nu": "Jɛn ko̱kɛ gaakni luumdɛ."},
             {"en": "The dog runs with the cat.", "nu": "Ɛn ji̱o̱k riŋɛ kɛɛl kɛ nyaaw."},
-            {"en": "I practice baseball after school.", "nu": "La ŋieecä rɔ kɛ ŋar kurɛkä piɛny kɛ kɔr duëël gɔ̱rä."},
+            {"en": "I practice baseball after school.", "nu": "La cuɔmä rɔ kɛ ŋar kurɛkä piɛny kɛ kɔr duëël gɔ̱rä."},
             {"en": "I have a birthday present for my mother.", "nu": "Ta̱a̱ kɛ muc ca̱ŋdäpä kɛ kui̱ maar."},
             {"en": "Can I borrow a pencil?", "nu": "Ɣän dëë galam jiaath ka̱n?"},
             {"en": "I hope I can go to Gambella.", "nu": "Ɣän guiecä jɛ dëë wä kä Gambella."},
@@ -464,7 +464,7 @@
             {"en": "The bathroom is too dirty.", "nu": "Duel puɔkä ɛ mi̱ jiääk ɛlɔ̱ŋ."},
             {"en": "Bille borrows a pencil everyday.", "nu": "Bilɛ la limɛ kɛ galam jiath ni ciaŋ."},
             {"en": "Tennis is my favorite sport.", "nu": "Tɛnnith ɛ ŋarä min cɛ tuɔm lɔcdä."},
-            {"en": "The foreigner practices English every afternoon.", "nu": "Ram mi röl ŋi̱i̱cɛ rɔ kɛ Thok Nath kɛ bua̱k ca̱ŋ."},
+            {"en": "The foreigner practices English every afternoon.", "nu": "Ram mi röl comɛ rɔ kɛ Thok Nath kɛ bua̱k ca̱ŋ."},
             {"en": "Everyone is different.", "nu": "Naath diaal kɛ gööl."},
             {"en": "Jock and Nyajany ride their bicycles on the weekend.", "nu": "Jɔk kɛnɛ Nyɛja̱ny gɛ̈rkɛ jio̱k thilikni kiɛn kɛ ni̱n lɔ̱ŋä."},
             {"en": "The teacher lends pencils to the students.", "nu": "Ŋi̱i̱c tho̱pɛ galamni̱ gaat duël gɔ̱rä."}
@@ -635,20 +635,20 @@
             { "s": "Nyawang", "side": "a", "en": "What kind of things do you like to draw?", "nu": "Kɛ ŋuuni̱ nhɔki̱ thuɔ̱riɛn mɔ?" },
             { "s": "Nyabhan", "side": "b", "en": "I like to draw houses, trees, and animals. Would you like to see my sketch book?", "nu": "La nhɔakä thuɔ̱r ciëëni̱ kɛnɛ jiɛn, kɛ ley. Deri̱ bok thurä dä guic?" },
             { "s": "Nyawang", "side": "a", "en": "Sure. Wow! You can draw very well! This dolphin looks like a real dolphin!", "nu": "Ɛ puc. Ööw! Luäŋi̱ thuɔ̱r ɛ gɔaa. Dɔlpin (rec) ɛmɛ cetdɛ ni̱ kɛ dɔlpin in thuɔ̱k thuɔ̱k." },
-            { "s": "Nyabhan", "side": "b", "en": "Thank you. I like to practice drawing every day after I do my homework. My parents say that I have a lot of talent.", "nu": "Luɔ̱cä ji̱ tɛ̈thlɔaac. La nhɔakä ɣöö bä rɔ dä ŋieec kɛ thuɔ̱r ni ciaŋ kɛ kɔr la̱t la̱tciëŋ dä. Diëëthkä ɛ kɛni̱ ɛ ɣän ram te pɛ̈l la̱t duɔ̱rä." },
+            { "s": "Nyabhan", "side": "b", "en": "Thank you. I like to practice drawing every day after I do my homework. My parents say that I have a lot of talent.", "nu": "Luɔ̱cä ji̱ tɛ̈thlɔaac. La nhɔakä ɣöö bä rɔ dä com kɛ thuɔ̱r ni ciaŋ kɛ kɔr la̱t la̱tciëŋ dä. Diëëthkä ɛ kɛni̱ ɛ ɣän ram te pɛ̈l la̱t duɔ̱rä." },
             { "s": "Nyawang", "side": "a", "en": "I agree with your parents. You are a talented artist.", "nu": "Ma̱tdä kɛ diëëthku. Ɛ ji̱n ram te pɛ̈l la̱t duɔ̱rä." }
           ]
             }
           ],
           "discussion":[
             { "en": "What is your favorite hobby?", "nu": "Ɛ ŋu la la̱t ciɛŋä du?" },
-            { "en": "What do you practice doing? Are you talented?", "nu": "Ɛ ŋu la ŋi̱i̱ci̱ rɔ kɛ lätni̱ jɛ? Ji̱n ti̱i̱ kɛ ŋäc luäŋä la̱t duɔ̱rä?" },
+            { "en": "What do you practice doing? Are you talented?", "nu": "Ɛ ŋu la comi̱ rɔ kɛ lätni̱ jɛ? Ji̱n ti̱i̱ kɛ ŋäc luäŋä la̱t duɔ̱rä?" },
             { "en": "What do your parents say about you?", "nu": "Ɛ ŋu la diëëthku jɛ a laar kɛ kui̱ du?" }
           ],
           "patterns":[
            { "en": "Jack reads a book every day.", "nu": "Jak kuɛnɛ buɔkni̱ ni ciaŋ." },
            { "en": "My grandparents agree with my parents.", "nu": "Day dayni̱ mätkɛ kɛ diëthkä" },
-           { "en": "Nyabol and Nyaduoth practice piano every afternoon.", "nu": "Nyabol kɛnɛ Nyɛduɔth la ŋieec kɛ rɔ kɛ pianö kɛ cäŋ däär ni ciaŋ." },
+           { "en": "Nyabol and Nyaduoth practice piano every afternoon.", "nu": "Nyabol kɛnɛ Nyɛduɔth la cuɔmkɛ rɔ̱ kɛ puɔ̱t pianö kɛ cäŋ däär ni ciaŋ." },
            { "en": "Listening to music helps me go to sleep.", "nu": "Lieŋ din jakɛ raan kä wä ni̱n." },
            { "en": "Playing tennis is Bang’s hobby.", "nu": "Ŋar tinnɛthä ɛ Buŋ baŋ." },
            { "en": "Nyaluak draws pictures in her sketch book.", "nu": "Nyɛluaak thurɛ thurɛni̱ rɛy buɔk thuräkä dɛ." },
