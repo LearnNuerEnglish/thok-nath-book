@@ -1,0 +1,4979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speak Nuer — Learn Nuer through conversation and practice</title>
+<style>
+/* ============================================================
+   THOK NATH — MODERN A5 BOOK STYLESHEET
+   Design language: warm paper background, deep teal accent,
+   rounded chat-style dialogue bubbles, quiet serif body text,
+   confident sans headings.
+============================================================ */
+
+:root {
+  --ink:        #16211d;
+  --ink-soft:   #4a5a55;
+  --paper:      #fbfaf6;
+  --card:       #ffffff;
+  --line:       #e4e2d8;
+  --teal:       #0f6d63;
+  --teal-deep:  #0a4a44;
+  --teal-tint:  #e9f4f1;
+  --slate:      #3c4a56;
+  --slate-tint: #eef1f4;
+  --amber:      #b8791a;
+  --amber-tint: #fbf3e3;
+  --shadow:     0 1px 2px rgba(22,33,29,.06), 0 6px 16px rgba(22,33,29,.06);
+  --radius-lg:  18px;
+  --radius-md:  12px;
+  --radius-sm:  8px;
+  --sans: "Fraunces", "Segoe UI", Arial, sans-serif;
+  --serif: "Andika","Times New Roman", "Source Serif 4", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 9pt;
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.nu-text { color: var(--teal); font-style: italic; }
+
+/* ============================================================
+   PAGE SETUP
+============================================================ */
+@page {
+  size: A5 portrait;
+  margin: 14mm 13mm 16mm 13mm;
+
+  @bottom-left {
+    content: "Thok Nath";
+    font-family: var(--sans);
+    font-size: 6.5pt;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #a3ab9f;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--sans);
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: var(--teal-deep);
+  }
+}
+
+.book-page { break-after: page; page-break-after: always; }
+.book-page:last-child { break-after: auto; page-break-after: auto; }
+
+/* ============================================================
+   COVER
+============================================================ */
+.cover-page {
+  height: 100%;
+  min-height: 176mm;
+  max-height: 176mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(15,109,99,.14), rgba(15,109,99,0) 55%),
+    radial-gradient(circle at 10% 95%, rgba(184,121,26,.10), rgba(184,121,26,0) 50%),
+    var(--paper);
+  padding: 20mm 14mm 16mm;
+  border: 1px solid var(--line);
+}
+.cover-kicker {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.cover-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--teal), var(--teal-deep));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 15pt;
+  margin-bottom: 14mm;
+  box-shadow: var(--shadow);
+}
+.cover-title {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 34pt;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.cover-title em {
+  font-style: normal;
+  color: var(--teal);
+}
+.cover-subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13pt;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.cover-footer strong { color: var(--ink); }
+
+.cover-author {
+  font-family: var(--sans);
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: 5mm 0 0;
+}
+.cover-copyright {
+  font-family: var(--sans);
+  font-size: 6.5pt;
+  color: var(--ink-soft);
+  opacity: .8;
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* ============================================================
+   TITLE / COPYRIGHT (IMPRINT) PAGE
+============================================================ */
+.title-page {
+  height: 100%;
+  min-height: 176mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30mm 10mm 16mm;
+  text-align: center;
+}
+.title-page-top { margin-top: 20mm; }
+.title-page-title {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 20pt;
+  color: var(--ink);
+  margin: 0 0 3mm;
+}
+.title-page-subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11pt;
+  color: var(--ink-soft);
+  margin: 0 0 10mm;
+}
+.title-page-author {
+  font-family: var(--sans);
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--teal-deep);
+  margin: 0 0 2mm;
+}
+.title-page-edition {
+  font-family: var(--sans);
+  font-size: 8pt;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.title-page-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 8mm;
+}
+.title-page-copyright-line {
+  font-family: var(--sans);
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4mm;
+}
+.title-page-notice {
+  font-family: var(--serif);
+  font-size: 7.5pt;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 110mm;
+  margin: 0 auto 6mm;
+}
+.title-page-imprint {
+  font-family: var(--sans);
+  font-size: 7pt;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ============================================================
+   BACK COVER
+============================================================ */
+.back-cover-page {
+  background:
+    radial-gradient(circle at 14% 92%, rgba(15,109,99,.14), rgba(15,109,99,0) 55%),
+    radial-gradient(circle at 88% 6%, rgba(184,121,26,.10), rgba(184,121,26,0) 50%),
+    var(--paper);
+  overflow: hidden;
+}
+.back-cover-blurb {
+  font-family: var(--serif);
+  font-size: 8.8pt;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0 0 6mm;
+}
+.back-cover-author-block {
+  border-top: 1px solid var(--line);
+  padding-top: 5mm;
+}
+.back-cover-author-label {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 2mm;
+}
+.back-cover-author-bio {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 8.5pt;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ============================================================
+   TABLE OF CONTENTS
+============================================================ */
+.toc-page h1 {
+  font-family: var(--sans);
+  font-size: 17pt;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 3mm;
+}
+.toc-page .toc-lede {
+  font-size: 8.5pt;
+  color: var(--ink-soft);
+  margin: 0 0 8mm;
+  max-width: 105mm;
+}
+.toc-unit { margin-bottom: 7mm; }
+.toc-unit-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 9.5pt;
+  color: var(--teal-deep);
+  border-bottom: 1.5px solid var(--teal);
+  padding-bottom: 3px;
+  margin-bottom: 3px;
+}
+.toc-unit-head .n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px; height: 18px;
+  border-radius: 6px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 7.5pt;
+}
+.toc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 8.3pt;
+  padding: 2.5px 0;
+}
+.toc-row .num {
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--teal);
+  min-width: 14px;
+}
+.toc-row .dots {
+  flex: 1;
+  border-bottom: 1px dotted #c7cdc4;
+  transform: translateY(-2px);
+}
+.toc-row .pg {
+  font-family: var(--sans);
+  font-size: 7.5pt;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   UNIT OPENER
+============================================================ */
+.unit-opener {
+  position: relative;
+  height: 100%;
+  min-height: 176mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--teal-deep) 0%, var(--teal) 100%);
+  color: #fff;
+  padding: 20mm 14mm;
+}
+.unit-opener::before {
+  content: "";
+  position: absolute;
+  top: -20mm; right: -22mm;
+  width: 90mm; height: 90mm;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.14), rgba(255,255,255,0) 70%);
+}
+.unit-opener::after {
+  content: "";
+  position: absolute;
+  bottom: -26mm; left: -16mm;
+  width: 70mm; height: 70mm;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 60%, rgba(255,255,255,.08), rgba(255,255,255,0) 70%);
+}
+.unit-eyebrow {
+  position: relative;
+  font-family: var(--sans);
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+  margin-bottom: 4mm;
+}
+.unit-number {
+  position: relative;
+  font-family: var(--sans);
+  font-size: 46pt;
+  font-weight: 800;
+  line-height: .85;
+  opacity: .35;
+  margin-bottom: 2mm;
+}
+.unit-name {
+  position: relative;
+  font-family: var(--sans);
+  font-size: 22pt;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  max-width: 100mm;
+  margin: 0 0 3mm;
+}
+.unit-local {
+  position: relative;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11.5pt;
+  color: rgba(255,255,255,.85);
+  margin: 0 0 10mm;
+}
+.unit-lesson-list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+}
+.unit-lesson-chip {
+  font-family: var(--sans);
+  font-size: 7pt;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.25);
+}
+.unit-lesson-chip b { font-weight: 800; margin-right: 3px; }
+
+/* ============================================================
+   LESSON PAGE HEADER
+============================================================ */
+.lesson-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 6mm;
+  padding-bottom: 3mm;
+  border-bottom: 2px solid var(--ink);
+}
+.lesson-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.lesson-tag {
+  font-family: var(--sans);
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.lesson-title {
+  font-family: var(--sans);
+  font-size: 14pt;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.lesson-badge {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 8pt;
+  color: #fff;
+  background: var(--teal);
+  border-radius: 999px;
+  padding: 4px 11px;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   SECTION
+============================================================ */
+.section { margin: 0 0 6mm; }
+.section:last-child { margin-bottom: 0; }
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 3mm;
+  font-family: var(--sans);
+  font-size: 7pt;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.section-label .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.section-label .local {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-soft);
+  font-size: 7.6pt;
+}
+
+/* ============================================================
+   DIALOGUE — chat-style, alternating sides
+============================================================ */
+.dialogue-group { margin-bottom: 4mm; }
+.dialogue-group:last-child { margin-bottom: 0; }
+
+.dialogue-subtitle {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 8pt;
+  color: var(--teal-deep);
+  margin: 0 0 2mm;
+  padding-left: 2px;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 3mm;
+}
+
+.bubble-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.bubble-row.side-a { align-self: flex-start; align-items: flex-start; }
+.bubble-row.side-b { align-self: flex-end; align-items: flex-end; }
+
+.bubble-name {
+  font-family: var(--sans);
+  font-size: 6.3pt;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin: 0 3px 1.5px;
+}
+.side-a .bubble-name { color: var(--teal-deep); }
+.side-b .bubble-name { color: var(--slate); }
+
+.bubble {
+  padding: 5px 9px 6px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgba(22,33,29,.05);
+}
+.side-a .bubble {
+  background: var(--teal-tint);
+  border: 1px solid #cfe6e1;
+  border-top-left-radius: 3px;
+}
+.side-b .bubble {
+  background: var(--slate-tint);
+  border: 1px solid #dde2e7;
+  border-top-right-radius: 3px;
+}
+
+.d-en {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 7.6pt;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+}
+.d-nu {
+  margin: 3px 0 0;
+  padding-top: 3px;
+  border-top: 1px dashed rgba(0,0,0,.12);
+  font-size: 7.6pt;
+  font-style: italic;
+  line-height: 1.32;
+}
+.side-a .d-nu { color: var(--teal-deep); }
+.side-b .d-nu { color: #465364; }
+
+/* ============================================================
+   DISCUSSION
+============================================================ */
+.discussion-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+.discussion-item {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 6px;
+  padding: 4.5px 8px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-tint);
+  border-left: 3px solid var(--amber);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.discussion-item .q-mark {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 9pt;
+  color: var(--amber);
+  line-height: 1.3;
+}
+.discussion-item .q-en {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 7.6pt;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.discussion-item .q-nu {
+  display: block;
+  margin-top: 1.5px;
+  font-size: 7.5pt;
+  font-style: italic;
+  color: #8a5c14;
+  line-height: 1.3;
+}
+
+/* ============================================================
+   SENTENCE PATTERNS
+============================================================ */
+.pattern-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+.pattern-item {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 6px;
+  padding: 4.5px 8px 5px;
+  border-radius: var(--radius-sm);
+  background: var(--teal-tint);
+  border-left: 3px solid var(--teal);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.pattern-item .p-mark {
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 9pt;
+  color: var(--teal);
+  line-height: 1.3;
+}
+.pattern-item .p-en {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 7.6pt;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.pattern-item .p-nu {
+  display: block;
+  margin-top: 1.5px;
+  font-size: 7.5pt;
+  font-style: italic;
+  color: var(--teal-deep);
+  line-height: 1.3;
+}
+
+/* ============================================================
+   CLASS ACTIVITY
+============================================================ */
+.activity-box {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 7px;
+  padding: 6px 9px 7px;
+  border-radius: var(--radius-sm);
+  background: #f2effa;
+  border-left: 3px solid #6d5bb0;
+}
+.activity-mark {
+  font-size: 9pt;
+  color: #6d5bb0;
+  line-height: 1.35;
+}
+.activity-en {
+  display: block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 7.6pt;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.activity-nu {
+  display: block;
+  margin-top: 2px;
+  font-size: 7.5pt;
+  font-style: italic;
+  color: #4d3f85;
+  line-height: 1.32;
+}
+
+/* ============================================================
+   EMPTY-STATE NOTE (for lessons missing a section in source)
+============================================================ */
+.empty-note {
+  font-family: var(--sans);
+  font-size: 7.3pt;
+  font-style: italic;
+  color: #9aa39a;
+  padding: 4px 2px;
+}
+
+/* ============================================================
+   SCREEN PREVIEW (non-print convenience)
+============================================================ */
+@media screen {
+  body { background: #ddebe6; padding: 24px 0; }
+  .book-page {
+    width: 148mm;
+    min-height: 210mm;
+    margin: 0 auto 22px;
+    padding: 14mm 13mm 16mm;
+    background: var(--card);
+    box-shadow: 0 8px 30px rgba(10,40,35,.18);
+    border-radius: 3px;
+  }
+  .page-footer-preview {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8mm;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+    font-family: var(--sans);
+    font-size: 6.5pt;
+    color: #a3ab9f;
+  }
+}
+@media print {
+  .page-footer-preview { display: none; }
+}
+
+
+/* Print Settings */
+@media print {
+  /* Ensure exact colors for print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="book-page" data-matter="front">
+  <div class="cover-page">
+    <div>
+      <div class="cover-mark">KG</div>
+      <div class="cover-kicker">English &amp; Nuer · Language Course</div>
+      <h1 class="cover-title">Speak Nuer<br><em>Learn Nuer through conversation and practice</em></h1>
+      <p class="cover-subtitle">A conversational course in four units — thirty lessons of everyday dialogue, discussion, and sentence practice.</p>
+<p class="cover-author">by Kir Gatdet Reath</p>    </div>
+    <div class="cover-footer">
+      <span>Thok Nath</span>
+      <span><strong>4</strong> Units &nbsp;·&nbsp; <strong>30</strong> Lessons</span>
+    </div>
+    <div class="cover-copyright">© 2026 Kir Gatdet Reath. All rights reserved.</div>
+  </div>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Cover</span></div>
+</div>
+
+<!-- ============ TITLE / COPYRIGHT PAGE ============ -->
+<div class="book-page" data-matter="front">
+  <div class="title-page">
+    <div class="title-page-top">
+      <h1 class="title-page-title">Speak Nuer</h1>
+      <p class="title-page-subtitle">Learn Nuer through conversation and practice</p>
+<p class="title-page-author">Written by Kir Gatdet Reath</p><p class="title-page-edition">First Edition</p>    </div>
+    <div class="title-page-bottom">
+      <p class="title-page-copyright-line">© 2026 Kir Gatdet Reath. All rights reserved.</p>
+      <p class="title-page-notice">All rights reserved. No part of this book may be reproduced, distributed, or transmitted in any form or by any means without prior written permission from the author, except for brief quotations in reviews or classroom handouts explicitly permitted by the author.</p>
+      <p class="title-page-imprint">Thok Nath • English Language Learning</p>
+    </div>
+  </div>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Imprint</span></div>
+</div>
+
+<!-- ============ TABLE OF CONTENTS ============ -->
+<div class="book-page" data-matter="front">
+  <div class="toc-page">
+    <h1>Contents</h1>
+    <p class="toc-lede">Every unit opens with a full lesson, then continues with focused dialogues, discussion prompts, and sentence patterns.</p>
+    <div class="toc-unit">
+      <div class="toc-unit-head"><span class="n">1</span> Unit 1: Everyday Life</div>
+      <div class="toc-row">
+        <span class="num">01</span>
+        <span>Have a Nice Candy!</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">02</span>
+        <span>Cute Things</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">03</span>
+        <span>At the Drugstore</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">04</span>
+        <span>Favorite Sport</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">05</span>
+        <span>Camping</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">06</span>
+        <span>Saving Money</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">07</span>
+        <span>Playing Outside</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">08</span>
+        <span>Birthday Presents</span>
+        <span class="dots"></span>
+      </div>
+    </div>
+    <div class="toc-unit">
+      <div class="toc-unit-head"><span class="n">2</span> Unit 2: Trips & Friends</div>
+      <div class="toc-row">
+        <span class="num">09</span>
+        <span>Museum Trip</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">10</span>
+        <span>Gambella Trip</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">11</span>
+        <span>Older Brother and Younger Brother</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">12</span>
+        <span>Meeting a Foreigner</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">13</span>
+        <span>Borrowing a Pencil</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">14</span>
+        <span>Asking for Help</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">15</span>
+        <span>Valentine’s Day</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">16</span>
+        <span>Bookstore Trip</span>
+        <span class="dots"></span>
+      </div>
+    </div>
+    <div class="toc-unit">
+      <div class="toc-unit-head"><span class="n">3</span> Unit 3: Weekend Adventures</div>
+      <div class="toc-row">
+        <span class="num">17</span>
+        <span>Traveling to the USA</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">18</span>
+        <span>Swimming</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">19</span>
+        <span>Flying Kites at the Beach</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">20</span>
+        <span>Buying Batteries</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">21</span>
+        <span>I am bored!</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">22</span>
+        <span>Camping Trip</span>
+        <span class="dots"></span>
+      </div>
+    </div>
+    <div class="toc-unit">
+      <div class="toc-unit-head"><span class="n">4</span> Unit 4: Everyday Fun</div>
+      <div class="toc-row">
+        <span class="num">23</span>
+        <span>The Birthday Song</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">24</span>
+        <span>The Fridge</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">25</span>
+        <span>My Secret</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">26</span>
+        <span>Haircut</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">27</span>
+        <span>Paper Airplanes</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">28</span>
+        <span>Fly Away!</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">29</span>
+        <span>Trashcan Duoth</span>
+        <span class="dots"></span>
+      </div>
+      <div class="toc-row">
+        <span class="num">30</span>
+        <span>Maps</span>
+        <span class="dots"></span>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Contents</span></div>
+</div>
+
+<!-- ============ UNIT 1 OPENER ============ -->
+<div class="book-page" data-matter="body">
+  <div class="unit-opener">
+    <div class="unit-eyebrow">Unit 1 of 4</div>
+    <div class="unit-number">01</div>
+    <h1 class="unit-name">Everyday Life</h1>
+<p class="unit-local">Tëk Ciaŋ Ciaŋ</p>    <div class="unit-lesson-list">
+      <span class="unit-lesson-chip"><b>01</b>Have a Nice Candy!</span>
+      <span class="unit-lesson-chip"><b>02</b>Cute Things</span>
+      <span class="unit-lesson-chip"><b>03</b>At the Drugstore</span>
+      <span class="unit-lesson-chip"><b>04</b>Favorite Sport</span>
+      <span class="unit-lesson-chip"><b>05</b>Camping</span>
+      <span class="unit-lesson-chip"><b>06</b>Saving Money</span>
+      <span class="unit-lesson-chip"><b>07</b>Playing Outside</span>
+      <span class="unit-lesson-chip"><b>08</b>Birthday Presents</span>
+    </div>
+  </div>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1</span></div>
+</div>
+
+<!-- ============ LESSON 1 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 1</span>
+      <h2 class="lesson-title">Have a Nice Candy! 🍬</h2>
+    </div>
+    <span class="lesson-badge">Lesson 01</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jock</div>
+            <div class="bubble">
+              <p class="d-en">Hey Nyagoa, where are you going?</p>
+              <p class="d-nu">Ɣëy Nyagɔaa, Ji̱n wi̱i̱ ni̱kä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyagoa</div>
+            <div class="bubble">
+              <p class="d-en">I am going to the department store. I want to buy a toy and some candy.</p>
+              <p class="d-nu">Ɣän wa̱a̱ kä thuk ko̱kä. Ɣän göörä kök kɛ duŋ ŋarä gan kɛnɛ alawani̱.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jock</div>
+            <div class="bubble">
+              <p class="d-en">How much money do you have?</p>
+              <p class="d-nu">Ji̱n ti̱i̱ kɛ yio̱w da̱ŋ di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyagoa</div>
+            <div class="bubble">
+              <p class="d-en">I have 10 dollars.</p>
+              <p class="d-nu">Ɣän ta̱a̱ kɛ yio̱w da̱ŋ wäl.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jock</div>
+            <div class="bubble">
+              <p class="d-en">Are you going to buy a lot of candy?</p>
+              <p class="d-nu">Wi̱i̱ kɔk kɛ alawani̱ ti̱ ŋuan?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyagoa</div>
+            <div class="bubble">
+              <p class="d-en">Yes, I am. I want to share my candy with you.</p>
+              <p class="d-nu">Ɣää, wa̱a̱ kɔk. Ɣän göörä ɣöö bä alawani̱ kä nyuak kɛ ji̱ kɛɛl.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jock</div>
+            <div class="bubble">
+              <p class="d-en">I like you, Nyagoa. You are nice.</p>
+              <p class="d-nu">Ɣän nhɔakä nyinku Nyagɔaa. Ɛ ji̱n ram mi̱ gɔaa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What things can you share with your friends?</span>
+          <span class="q-nu">Kɛ ŋuni̱ deri̱ nyuaak kɛɛl kɛ mäthni̱ku?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Who do you share things with?</span>
+          <span class="q-nu">Ɛ ŋa la nyuaak yiɛn ŋɔak kɛɛl?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you buy at the department store?</span>
+          <span class="q-nu">Ɛ ŋu mi deri̱ kɔk kä thuk ko̱kä?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1 · Lesson 01</span></div>
+</div>
+<!-- ============ LESSON 2 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 1</span>
+      <h2 class="lesson-title">Cute Things</h2>
+    </div>
+    <span class="lesson-badge">Lesson 02</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyaluak</div>
+            <div class="bubble">
+              <p class="d-en">Your bookbag is very cute, Nyajuok!</p>
+              <p class="d-nu">Ro̱o̱m-buɔkni̱ ku gɔaa ɛ ɛlɔ̱ŋ, Nyajuɔk!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyajuok</div>
+            <div class="bubble">
+              <p class="d-en">Thank you. I like it too. My mother likes to give me cute things.</p>
+              <p class="d-nu">Ci̱ lɔcdä tɛɛth. Ɣän nhɔakä jɛ bä. Maar nhɔkɛ ɣöö mocɛ ɣä ti gɔw.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyaluak</div>
+            <div class="bubble">
+              <p class="d-en">My mother likes to give me cute things, too.</p>
+              <p class="d-nu">Maar nhɔkɛ ɣöö mocɛ ɣä ŋɔak ti gɔw, bäni.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyajuok</div>
+            <div class="bubble">
+              <p class="d-en">I know. Your dress is very cute.</p>
+              <p class="d-nu">Ɣän ŋa̱cä jɛ. Luɔ̱t du ɛ mi̱ ɛ gɔaa ɛlɔ̱ŋ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyaluak</div>
+            <div class="bubble">
+              <p class="d-en">Thank you. I like it too!</p>
+              <p class="d-nu">Ci̱ lɔcdä tɛɛth. Ɣän nhɔakä jɛ bä!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you think is cute?</span>
+          <span class="q-nu">Ɛ ŋu mi cari̱ i̱ gɔaa ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Do you like to wear cute clothes?</span>
+          <span class="q-nu">Ji̱n la nhɔki̱ ja̱l kɛ bienyni̱ ti̱ gɔw.</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What animals are cute?</span>
+          <span class="q-nu">Kɛ le̱y tin kiɛn gɔw tɔ̱?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I want to go to the market.</span>
+          <span class="p-nu">Ɣän göörä wä kä thuk-ko̱kä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The doctor and the teacher are in the car.</span>
+          <span class="p-nu">Ki̱m kɛnɛ ŋi̱i̱c ɛ ji thuɔ̱rbiɛɛl.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">There is a big book in the classroom.</span>
+          <span class="p-nu">Tëkɛ bok mi̱ di̱i̱t mi te rɛy duëël-ŋi̱i̱cä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My cat likes to sit on the bed.</span>
+          <span class="p-nu">Nyaawdä nhɔkɛ nyuur wi̱i̱ dhaŋä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Hi Nyamal. Your dress is very cute.</span>
+          <span class="p-nu">Malɛ Nyɛmal. Luɔ̱tdu ɛ gɔaaɛ ɛlɔ̱ŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">You can see animals in a zoo.</span>
+          <span class="p-nu">Deri̱ le̱y tin te gua̱a̱th-leeyni̱ nɛn.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1 · Lesson 02</span></div>
+</div>
+<!-- ============ LESSON 3 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 1</span>
+      <h2 class="lesson-title">At the Drugstore</h2>
+    </div>
+    <span class="lesson-badge">Lesson 03</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">What’s wrong, Tang?</p>
+              <p class="d-nu">Ɛ ŋu la riɛk ɔ, Taŋ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Tang</div>
+            <div class="bubble">
+              <p class="d-en">I feel sick. Ugghh...</p>
+              <p class="d-nu">Mocɛ ɣä jue̱y. ääggɣɣ...</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">That’s too bad.</p>
+              <p class="d-nu">Ɛn nɔmɔ jiäkɛ ɛlɔ̱ŋ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Tang</div>
+            <div class="bubble">
+              <p class="d-en">I want to go to the drugstore. I want to buy medicine. I want to go right now.</p>
+              <p class="d-nu">Ɣän göörä wä gua̱a̱th ko̱kä wal. Ɣän göörä kök kɛ wäl. Ɣän göörä wä niɛ tämɛ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">Do you want me to go with you?</p>
+              <p class="d-nu">Go̱o̱ri̱ ɣöö wa̱a̱ kɛɛl kɛ ji̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Tang</div>
+            <div class="bubble">
+              <p class="d-en">Yes, please!</p>
+              <p class="d-nu">Ɣää, ku läŋni̱ ji̱!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is wrong with Tang?</span>
+          <span class="q-nu">Ɛ ŋu mi la riɛk Taŋ ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Where does Tang want to go?</span>
+          <span class="q-nu">Taŋ go̱o̱rɛ wä ni̱kä?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you see in a drugstore?</span>
+          <span class="q-nu">Ɛ ŋu mi deri̱ nɛn gua̱a̱th ko̱kä wal?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">When do you take medicine?</span>
+          <span class="q-nu">Ɛ gua̱a̱th indiɛn la mäth kɛ ji̱ kɛ wal?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I want to go to school.</span>
+          <span class="p-nu">Ɣän göörä wä duel-gɔ̱rä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">There is a big board in the classroom.</span>
+          <span class="p-nu">Te thuburɛ mi di̱i̱t rɛy kilɛthä</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The dog likes to sit on the bed.</span>
+          <span class="p-nu">Ji̱o̱k la nhɔkɛ nyuur wi̱i̱ dhaŋä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My brother is in Maiwut.</span>
+          <span class="p-nu">Dämaar jaa kä Maiwut.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I want to buy some milk.</span>
+          <span class="p-nu">Ɣän göörä kɔk kɛ cak.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">You can see monkeys in a zoo.</span>
+          <span class="p-nu">Ji̱n deri̱ gɔakni̱ nɛn gua̱th le̱e̱ni̱.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Hi Nyanhial. Your hat is very cute.</span>
+          <span class="p-nu">Nyɛnhial Maalɛ, kum du gɔaa ɛ ɛlɔ̱ŋ.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1 · Lesson 03</span></div>
+</div>
+<!-- ============ LESSON 4 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 1</span>
+      <h2 class="lesson-title">Favorite Sport</h2>
+    </div>
+    <span class="lesson-badge">Lesson 04</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jal</div>
+            <div class="bubble">
+              <p class="d-en">Hi, Duop. What is your favorite sport?</p>
+              <p class="d-nu">Malɛ, Duɔ̱p. Ŋar in la nhɔki̱ ɛlɔ̱ŋ ɛ ŋar ŋu?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Duop</div>
+            <div class="bubble">
+              <p class="d-en">Hi, Jal. My favorite sport is soccer. I play soccer with my friends.</p>
+              <p class="d-nu">Malɛ, Jal. Ŋar in la nhɔakä ɛlɔ̱ŋ ɛ kurɛ ci̱ökä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jal</div>
+            <div class="bubble">
+              <p class="d-en">I like basketball. I play basketball with my friends.</p>
+              <p class="d-nu">La nhɔakä ni̱ kurɛ piɛny. La ɣän ɛ ŋar kɛ kurɛ piɛny kɛ mäthni̱ kä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Diew</div>
+            <div class="bubble">
+              <p class="d-en">I like tennis. I play tennis with my friends.</p>
+              <p class="d-nu">La nhɔakä ni̱ tɛnith. La ɣän ɛ ŋar kɛ tɛnith kɔnɛ mäthni̱ kä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jal</div>
+            <div class="bubble">
+              <p class="d-en">I like soccer. I play soccer with my friends.</p>
+              <p class="d-nu">La nhɔakä ni̱ kurɛ ci̱ökä. La ɣän ɛ ŋar kɛ kurɛ ci̱ökä kɔnɛ mäthni̱ kä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Diew</div>
+            <div class="bubble">
+              <p class="d-en">I like basketball, too.</p>
+              <p class="d-nu">La nhɔakä ni̱ kurɛ ɣo̱o̱thä, bä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jal</div>
+            <div class="bubble">
+              <p class="d-en">I like volleyball, too.</p>
+              <p class="d-nu">La nhɔakä ni̱ kurɛ tetdä, bä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Diew</div>
+            <div class="bubble">
+              <p class="d-en">Do you like tennis?</p>
+              <p class="d-nu">Ji̱n la nhɔki̱ tɛnith?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jal</div>
+            <div class="bubble">
+              <p class="d-en">Yes, I like tennis. What about you?</p>
+              <p class="d-nu">ÄäƔ, la nhɔakä ni̱ tɛnith. kä Ji̱n?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Diew</div>
+            <div class="bubble">
+              <p class="d-en">I like soccer.</p>
+              <p class="d-nu">La nhɔakä ni̱ kurɛ ci̱ökä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jal</div>
+            <div class="bubble">
+              <p class="d-en">Do you play soccer with your friends?</p>
+              <p class="d-nu">La ji̱n ɛ ŋar kɛ kurɛ ci̱ökä yiɛnɛ mäthni̱ ku?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Diew</div>
+            <div class="bubble">
+              <p class="d-en">Yes, I play soccer with my friends.</p>
+              <p class="d-nu">ÄäƔ, la ɣän ɛ ŋar kɛ kurɛ ci̱ökä kɔnɛ mäthni̱ kä.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I want to buy medicine at the drugstore.</span>
+          <span class="p-nu">Ɣän göörä kɔk kɛ wäl gua̱a̱th wal.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My father is a good tennis player.</span>
+          <span class="p-nu">Gua̱a̱r ɛ ŋäär tɛnithä mi gɔaa.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">That girl has a cute dress and a cute bookbag.</span>
+          <span class="p-nu">Nyam ɛmɔ tëë kɛ bi̱i̱ mi gɔaa kɛnɛ ro̱o̱m-buɔkni̱ mi gɔaa.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I want to buy a toy at the department store.</span>
+          <span class="p-nu">Ɣän göörä kɔk kɛ duŋ ŋarä kä thuk ko̱kä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My mother gave me some candy.</span>
+          <span class="p-nu">Maar cɛ ɣä moc kɛ alawani̱.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The baseball player lives in the USA.</span>
+          <span class="p-nu">Ŋäär kurɛkä piɛny cieŋɛ kä USA.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The students are in the classroom.</span>
+          <span class="p-nu">Dho̱li̱ duël gɔ̱rä tekɛ duel ŋi̱i̱cä.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1 · Lesson 04</span></div>
+</div>
+<!-- ============ LESSON 5 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 1</span>
+      <h2 class="lesson-title">Camping</h2>
+    </div>
+    <span class="lesson-badge">Lesson 05</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Duop</div>
+            <div class="bubble">
+              <p class="d-en">What do you want to do this weekend?</p>
+              <p class="d-nu">Ɛ ŋu go̱o̱ri̱ bi lɛl kɛ ni̱n lɔ̱ŋä ti̱ti̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jany</div>
+            <div class="bubble">
+              <p class="d-en">I want to go to the mountains.</p>
+              <p class="d-nu">Ɣän göörä wä päämni̱.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Duop</div>
+            <div class="bubble">
+              <p class="d-en">Why do you want to go there?</p>
+              <p class="d-nu">Ɛ ŋu go̱o̱ri̱ wä ɛn thɔ̱ŋɔ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jany</div>
+            <div class="bubble">
+              <p class="d-en">I want to go camping! I want to sleep outside in a tent.</p>
+              <p class="d-nu">Ɣän göörä wä ja̱l dɔɔr! Ɣän göörä tɔ̱ɔ̱c raar rɛy kɛmɛkä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Duop</div>
+            <div class="bubble">
+              <p class="d-en">That sounds like fun! I want to go camping, too! Can I go with you?</p>
+              <p class="d-nu">Ce̱t lieŋdɛ kɛ mi dëë nhɔk! Ɣän göörä wä ja̱l dɔɔr, bäni̱! Ɣän /cä dee wä kɛɛl kɛ ji̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jany</div>
+            <div class="bubble">
+              <p class="d-en">You will have to ask your parents first.</p>
+              <p class="d-nu">Bi̱ diëëth ku kɔn thiec.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Where do Jany and Duop want to go to?</span>
+          <span class="q-nu">Ɛ wininth go̱o̱r Ja̱ny kɛnɛ Duɔ̱ɔ̱p wä thi̱n ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Do you like to go camping?</span>
+          <span class="q-nu">Ji̱n la nhɔki̱ ja̱l dɔaar?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do they want to do?</span>
+          <span class="q-nu">Ɛ ŋu go̱o̱r kɛn lëlɛ mɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you see in the mountains?</span>
+          <span class="q-nu">Ɛ le̱e̱ ŋu deri̱ nɛn rɛy päämni̱ mɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you want to do this weekend?</span>
+          <span class="q-nu">Ɛ ŋu go̱o̱ri̱ i̱ bi lɛl kɛ ni̱n lɔ̱ŋä ti̱ti̱?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1 · Lesson 05</span></div>
+</div>
+<!-- ============ LESSON 6 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 1</span>
+      <h2 class="lesson-title">Saving Money</h2>
+    </div>
+    <span class="lesson-badge">Lesson 06</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Mom</div>
+            <div class="bubble">
+              <p class="d-en">What are you doing, Nyanene?</p>
+              <p class="d-nu">Ɛ ŋu lɛli̱ mɔ, Nyanɛnɛ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyanene</div>
+            <div class="bubble">
+              <p class="d-en">I'm counting my money.</p>
+              <p class="d-nu">Ɣän kuɛ̈nä ni yio̱o̱w kä</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Mom</div>
+            <div class="bubble">
+              <p class="d-en">How much do you have?</p>
+              <p class="d-nu">Ti̱i̱ kɛ yio̱w da̱ŋ di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyanene</div>
+            <div class="bubble">
+              <p class="d-en">I have 14 dollars. I don’t have enough to buy a new video game.</p>
+              <p class="d-nu">Ɣän ta̱a̱ kɛ yio̱w da̱ŋ wäl ŋuaan. Ɣän /cä tekɛ yio̱w ti̱ ro̱ŋ ti kɔakɛ vi̱diö gëëm.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Mom</div>
+            <div class="bubble">
+              <p class="d-en">How much do you need?</p>
+              <p class="d-nu">Ji̱n go̱o̱ri̱ yio̱w da̱ŋ di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyanene</div>
+            <div class="bubble">
+              <p class="d-en">I need to save 5 more dollars to buy the video game.</p>
+              <p class="d-nu">Ɣän göörä ɣöö bä yio̱w da̱ŋ dhieec ti̱ kɔ̱kiɛn dol kɛ ɣöö bä kɔk kɛ video game.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Mom</div>
+            <div class="bubble">
+              <p class="d-en">Are you sure you want to spend all of your money?</p>
+              <p class="d-nu">Ɛ thuɔ̱k i̱ go̱o̱ri̱ bi̱ yio̱w ku diaal kɔak?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyanene</div>
+            <div class="bubble">
+              <p class="d-en">I think it’s fun to spend money, don’t you?</p>
+              <p class="d-nu">Guiɛcä jɛ, ɛ mi̱ tɛth lɔc nath ɛn kɔk yio̱wni̱, /ciɛ guic i̱nɔ?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Do you like to save money or spend money?</span>
+          <span class="q-nu">Ji̱n nhɔki̱ ni̱ tɔ̱a̱w yio̱o̱wni̱ kiɛ nhɔki̱ ni̱ thuɔ̱k yio̱o̱wni̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you like to spend money on?</span>
+          <span class="q-nu">Ɛ ŋu la nhɔki̱ ɣöö thuki̱ yio̱w ku thi̱n?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">How much money do you have right now?</span>
+          <span class="q-nu">Ji̱n ti̱i̱ kɛ yio̱w da̱ŋ di̱ ɛn tämɛ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">If you had 1,000 dollars, what would you buy?</span>
+          <span class="q-nu">Mi̱ ci̱ te kɛ yio̱w ti̱ ki̱th, ɛ ŋu deri̱ kɔk ɔ?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1 · Lesson 06</span></div>
+</div>
+<!-- ============ LESSON 7 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 1</span>
+      <h2 class="lesson-title">Playing Outside</h2>
+    </div>
+    <span class="lesson-badge">Lesson 07</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dang</div>
+            <div class="bubble">
+              <p class="d-en">What do you want to do today, Buay?</p>
+              <p class="d-nu">Ɛ ŋu go̱o̱ri̱ i̱ bi lɛl ɛn walɛ, Buay?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">I want to play baseball with my little brother. What do you want to do?</p>
+              <p class="d-nu">Ɣän göörä ŋar kɛ kurɛ piɛny kɛɛl kɛ dämaar. Ji̱n ɛ ŋu go̱o̱ri̱ i̱ bi lɛl?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dang</div>
+            <div class="bubble">
+              <p class="d-en">I want to play outside, but I can’t.</p>
+              <p class="d-nu">Ɣän göörä ɣöö bä ŋar raar, dundɛ ɣöö cä rɔ luäŋ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">Why not?</p>
+              <p class="d-nu">Kɛ ɣöö i̱di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dang</div>
+            <div class="bubble">
+              <p class="d-en">Because there is a big brown dog outside. I am afraid the big dog will bite me.</p>
+              <p class="d-nu">Kɛ ɣöö tëkɛ ji̱o̱k mi lual mi di̱i̱t mi te raar. Ɣän dualä kɛ ɣöö jio̱k mi di̱i̱t bɛ ɣä ka̱c.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">I’m not afraid of dogs! Come on, let’s go outside!</p>
+              <p class="d-nu">Ɣän cä dual kɛ jio̱o̱k! Bër, can wä raar!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is Dang afraid of?</span>
+          <span class="q-nu">Ɛ le̱e̱ ŋu dual Daaŋ kɛ jɛ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What are you afraid of?</span>
+          <span class="q-nu">Ɛ ŋu duali̱ kɛ jɛ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Why are you afraid?</span>
+          <span class="q-nu">Ɛ ɣöö di̱ duali̱ kɛ jɛ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What animals can bite you?</span>
+          <span class="q-nu">Kɛ ley ti kiɛn dee ji̱ kac?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1 · Lesson 07</span></div>
+</div>
+<!-- ============ LESSON 8 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 1</span>
+      <h2 class="lesson-title">Birthday Presents</h2>
+    </div>
+    <span class="lesson-badge">Lesson 08</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyalual</div>
+            <div class="bubble">
+              <p class="d-en">Hi Nyarial. Where are you going?</p>
+              <p class="d-nu">Nyɛriaal maalɛ. Ji̱n wi̱i̱ winith?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyarial</div>
+            <div class="bubble">
+              <p class="d-en">I’m going to the department store.</p>
+              <p class="d-nu">Ɣän wa̱a̱ gua̱th ko̱kä min di̱i̱t.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyalual</div>
+            <div class="bubble">
+              <p class="d-en">What are you going to do there?</p>
+              <p class="d-nu">Ɛŋu wi̱i̱ lɛl ɔ ɛn wani̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyarial</div>
+            <div class="bubble">
+              <p class="d-en">I want to buy a nice present for my mother.</p>
+              <p class="d-nu">Ɣän göörä ɣöö bä muc mi gɔaa kök maar.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyalual</div>
+            <div class="bubble">
+              <p class="d-en">Why do you want to give your mother a present?</p>
+              <p class="d-nu">Ji̱n go̱o̱ri̱ ɣöö moci̱ muɔɔr kɛ muc kɛ ɣöö i̱di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyarial</div>
+            <div class="bubble">
+              <p class="d-en">I always give my mother a present on her birthday!</p>
+              <p class="d-nu">La Ɣän maar a muɔcä muc ni ciaŋ kɛ cäŋ däpädɛ!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyalual</div>
+            <div class="bubble">
+              <p class="d-en">Today is your mother’s birthday?</p>
+              <p class="d-nu">Walɛ ɛ cäŋ däpä muɔɔr?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyarial</div>
+            <div class="bubble">
+              <p class="d-en">Yes!</p>
+              <p class="d-nu">Ɣää!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyalual</div>
+            <div class="bubble">
+              <p class="d-en">Tell her “Happy Birthday” for me.</p>
+              <p class="d-nu">Läri̱ ɛ jɛ kɛ kui̱dä i̱ “A Tɛ̈th Lɔaac Kɛ Cäŋ Däpä wä kä ji̱.”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">When is your birthday?</span>
+          <span class="q-nu">Cäŋ däpädu ɛ nɛy?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What presents do you want for your birthday?</span>
+          <span class="q-nu">Kɛ muc ti kiɛn la go̱o̱ri̱ kɛ cäŋ däpädu?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Do you like to buy presents for other people?</span>
+          <span class="q-nu">Ji̱n nhɔki̱ ɣöö kɔki̱ muc kɛ kui̱ nɛɛni̱ kɔ̱kiɛn?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I go to school everyday.</span>
+          <span class="p-nu">La wa̱a̱ duel gɔ̱rä ni̱ ciaŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">He eats pizza in the restaurant.</span>
+          <span class="p-nu">Mi̱thɛ kɛ pidha luaak kua̱n.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">They play baseball on Friday.</span>
+          <span class="p-nu">La ŋarkɛ kɛ kurɛ piɛny kɛ dhieeclätni̱.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">He hits me!</span>
+          <span class="p-nu">Pi̱mɛ ɣä!</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">You read book very fast.</span>
+          <span class="p-nu">La kuɛɛni̱ buɔkni̱ kɛ pɛ̈th.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My dog eats a lot of food.</span>
+          <span class="p-nu">Jio̱k dä la camɛ kuan ti̱ ŋuan.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 1 · Lesson 08</span></div>
+</div>
+<!-- ============ UNIT 2 OPENER ============ -->
+<div class="book-page" data-matter="body">
+  <div class="unit-opener">
+    <div class="unit-eyebrow">Unit 2 of 4</div>
+    <div class="unit-number">02</div>
+    <h1 class="unit-name">Trips & Friends</h1>
+<p class="unit-local">Jäl Kɛnɛ Mäthni̱</p>    <div class="unit-lesson-list">
+      <span class="unit-lesson-chip"><b>09</b>Museum Trip</span>
+      <span class="unit-lesson-chip"><b>10</b>Gambella Trip</span>
+      <span class="unit-lesson-chip"><b>11</b>Older Brother and Younger Brother</span>
+      <span class="unit-lesson-chip"><b>12</b>Meeting a Foreigner</span>
+      <span class="unit-lesson-chip"><b>13</b>Borrowing a Pencil</span>
+      <span class="unit-lesson-chip"><b>14</b>Asking for Help</span>
+      <span class="unit-lesson-chip"><b>15</b>Valentine’s Day</span>
+      <span class="unit-lesson-chip"><b>16</b>Bookstore Trip</span>
+    </div>
+  </div>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2</span></div>
+</div>
+
+<!-- ============ LESSON 9 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 2</span>
+      <h2 class="lesson-title">Museum Trip</h2>
+    </div>
+    <span class="lesson-badge">Lesson 09</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Bil</div>
+            <div class="bubble">
+              <p class="d-en">What are you doing this weekend?</p>
+              <p class="d-nu">Ɛŋu mi bi lɛl kɛ ni̱n lɔ̱ŋä ɛ ti̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jack</div>
+            <div class="bubble">
+              <p class="d-en">I want to go to the museum.</p>
+              <p class="d-nu">Ɣän göörä wä gua̱a̱th kuakni̱ tëë wal</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Bil</div>
+            <div class="bubble">
+              <p class="d-en">Why do you want to go there?</p>
+              <p class="d-nu">Ɛŋu mɔ go̱o̱ri̱ ɣöö bi̱ wä ɛn thɔ̱ŋi̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jack</div>
+            <div class="bubble">
+              <p class="d-en">I want to look at the old paintings!</p>
+              <p class="d-nu">Ɣän göörä ɣöö bä guic kɛ bili ŋɔaani ëë wal.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Bil</div>
+            <div class="bubble">
+              <p class="d-en">When do you want to go?</p>
+              <p class="d-nu">Ji̱n go̱o̱ri̱ wä i̱ nɛy?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jack</div>
+            <div class="bubble">
+              <p class="d-en">I want to go tomorrow or the day after tomorrow.</p>
+              <p class="d-nu">Ɣän göörä wä i̱ruun kiɛ i̱muɔlä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Bil</div>
+            <div class="bubble">
+              <p class="d-en">Can I go with you?</p>
+              <p class="d-nu">Ɣän dëë wä kɛɛl kɛ ji̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jack</div>
+            <div class="bubble">
+              <p class="d-en">You should ask your friend first.</p>
+              <p class="d-nu">Ji̱n bi diëëth ku kɔn thiec.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Is there a museum where you live?</span>
+          <span class="q-nu">Tëëkɛ gua̱th kuakni̱ tëë wal guäth in cieŋi̱ thi̱n?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you see in a museum?</span>
+          <span class="q-nu">Ɛŋu deri̱ nɛn gua̱a̱th kuakni̱ tëë wal.</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What will you do this weekend?</span>
+          <span class="q-nu">Ɛŋu mi bi lɛl kɛ ni̱n lɔ̱ŋä ti̱ti̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What will you do the day after tomorrow?</span>
+          <span class="q-nu">Ɛŋu mi bi lɛl i̱muɔlä</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2 · Lesson 09</span></div>
+</div>
+<!-- ============ LESSON 10 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 2</span>
+      <h2 class="lesson-title">Gambella Trip</h2>
+    </div>
+    <span class="lesson-badge">Lesson 10</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyapanom</div>
+            <div class="bubble">
+              <p class="d-en">Hi, Nyakaka! Long time no see!</p>
+              <p class="d-nu">Maalɛ, Nyakakä! Ci kɔn jäny ken kɔn met jëk!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakaka</div>
+            <div class="bubble">
+              <p class="d-en">Hi, Nyapanom! How are you?</p>
+              <p class="d-nu">Maalɛ, Nyɛpanɔm! Wi̱i̱ i̱di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyapanom</div>
+            <div class="bubble">
+              <p class="d-en">I’m fine. Where were you last week?</p>
+              <p class="d-nu">Wa̱a̱ ɛ gɔaa. Ji̱n ti̱i̱ ni̱kä kɛ juɔk ëë ci̱ wä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakaka</div>
+            <div class="bubble">
+              <p class="d-en">I went to Gambella with my mother.</p>
+              <p class="d-nu">Ɣän cä wä kä Gämbɛl kɛɛl kɛ maar.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyapanom</div>
+            <div class="bubble">
+              <p class="d-en">Wow! I want to go to Gambella.</p>
+              <p class="d-nu">Ɣaywaa! Ɣän göörä wä kä Gämbɛl.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakaka</div>
+            <div class="bubble">
+              <p class="d-en">What did you do there?</p>
+              <p class="d-nu">Ɛŋu mi cu yiɛn ɛ la̱t ɛn wani̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyapanom</div>
+            <div class="bubble">
+              <p class="d-en">We played and went shopping. We also went to museum and an amusement park. I like Gambella. Everything is clean and neat.</p>
+              <p class="d-nu">Cu nɛy ŋar kä cu nɛy wä kɔk. Kɔn bä cu nɛy wä guäth kuakni̱ tëë wal kɛnɛ gua̱th kuëri̱. Ɣän nhɔakä Gämbɛl. Ŋɔak diaal gɔwkɛ kä puɔthkɛ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakaka</div>
+            <div class="bubble">
+              <p class="d-en">I hope I can go someday.</p>
+              <p class="d-nu">Ɣän guiɛcä jɛ dee ɣän lɛ wä cäŋkɛl.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What did you do yesterday?</span>
+          <span class="q-nu">Ci̱ ŋu la̱t pan?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What countries do want to go to?</span>
+          <span class="q-nu">Kɛ wi̱i̱ tin kiɛn go̱o̱ri̱ wä thi̱n ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is your favourite place?</span>
+          <span class="q-nu">Ɛ gua̱th ith nhɔki̱ ɛlɔ̱ŋ?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2 · Lesson 10</span></div>
+</div>
+<!-- ============ LESSON 11 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 2</span>
+      <h2 class="lesson-title">Older Brother and Younger Brother</h2>
+    </div>
+    <span class="lesson-badge">Lesson 11</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Tut</div>
+            <div class="bubble">
+              <p class="d-en">Are you busy today, Chuol?</p>
+              <p class="d-nu">Cuɔɔl! Ril ji̱n ɛn walɛ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Chuol</div>
+            <div class="bubble">
+              <p class="d-en">I am a little busy. I am doing my homework, but I will finish in 10 minutes. Do you want to play with me?</p>
+              <p class="d-nu">Ril ɣän kä tɔt. Ɣän ta̱a̱ lät kɛ la̱tciëŋ dä, dundɛ ɣöö bä jɛ thuk rɛy kuɛ̈nni̱ thakä da̱ŋ wäl. Go̱o̱r ji̱n ŋar kɛ ɣä kɛɛl?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Tut</div>
+            <div class="bubble">
+              <p class="d-en">Yeah, let’s go ride our bicycles.</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱n, Ɛ kɔn wä gɛɛr kɛ jio̱k thilikni̱ kɔn</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Chuol</div>
+            <div class="bubble">
+              <p class="d-en">Ok. Where do you want to go?</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱. Kä go̱o̱r ji̱n wä ni̱kä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Tut</div>
+            <div class="bubble">
+              <p class="d-en">Let’s go to the petting zoo!</p>
+              <p class="d-nu">Ɛ kɔn wä gua̱th leyni̱ ciëŋ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Chuol</div>
+            <div class="bubble">
+              <p class="d-en">I am sorry, Tut. I don’t want to go to the petting zoo. I went there yesterday. Let’s go to the university!</p>
+              <p class="d-nu">Päli̱ ɣä i̱kä, Tuut. /Ci̱ ɣän go̱r kɛ wä gua̱a̱th leyni̱ ciëŋ. Ɣän cä wä thi̱n pan. Ɛ kɔn wä duël gɔ̱rä min di̱i̱t!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Tut</div>
+            <div class="bubble">
+              <p class="d-en">Okay! Maybe we will see older brother. He’s a student there.</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱ gɔaa! Dɔ̱ŋ bi̱ kɔn dämaar in di̱i̱t wä jek.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Do you have any older brothers? Older sisters? Younger brothers? Younger sisters?</span>
+          <span class="q-nu">Ji̱n ti̱i̱ kɛ dämuɔɔri̱ ti̱ di̱t? Nyi̱muɔɔri̱? Dämuɔɔri̱ ti̱ tɔatni̱? Nyi̱muɔɔri̱ ti tiɛtni̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you do after you finish your homework?</span>
+          <span class="q-nu">Ɛ ŋu la ji̱n a lät kɛ kɔr kä mi̱ ci̱ thuɔ̱k kɛ la̱t kɛ la̱tciëŋ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What days are you busy? What days are you free?</span>
+          <span class="q-nu">Kɛ ni̱n ti kiɛn ril kɛ ji̱? Kɛ ni̱n ti kiɛn lɔr kɛ ji̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you see at the university?</span>
+          <span class="q-nu">Ɛ ŋu dee ji̱n ɛ nɛn duel gɔ̱rä in di̱i̱t?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2 · Lesson 11</span></div>
+</div>
+<!-- ============ LESSON 12 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 2</span>
+      <h2 class="lesson-title">Meeting a Foreigner</h2>
+    </div>
+    <span class="lesson-badge">Lesson 12</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+<div class="dialogue-subtitle">Dialogue 1: Meeting a Foreigner</div>        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">Look, Dad! There is a foreigner over there.</p>
+              <p class="d-nu">Nɛnɛ, Guä! Tëë juɔ̱r mi̱a̱ thɔ̱ŋ ɛmi̱.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">I see him, Nyachudier. Go ask him some questions.</p>
+              <p class="d-nu">Nɛn ɣän jɛ, Nyacudiɛɛr. Wër thiec jɛ kɛ thieecni̱.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">No, I am too shy.</p>
+              <p class="d-nu">Ɣëy, ɣän pöcä ɛlɔ̱ŋ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">Don’t be afraid. We should practice our English.</p>
+              <p class="d-nu">/Cu dual. Dee kɔn Thok Kawayni̱ dan a com.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">Ok. What should I ask him?</p>
+              <p class="d-nu">Gɔaaɛ. Ɛŋu dee ɣän ɛ thieec jɛ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">Ask him what his name is and where is from. Ask him how old he is and what job he does.</p>
+              <p class="d-nu">Thiec jɛ i̱ cɔal ciöt dɛ i̱di̱ kɛnɛ gua̱a̱th in bëë thi̱n. Thiec jɛ i̱ jɛn tëë run da̱ŋ di̱ kɛnɛ ɣöö ɛ la̱t ŋu min lätdɛ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">Ok…</p>
+              <p class="d-nu">Gɔaaɛ...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dialogue-group">
+<div class="dialogue-subtitle"><br></br>Dialogue 2: Meeting the Foreigner</div>        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">Hello mister.</p>
+              <p class="d-nu">Maalɛ wutɛ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Douglas</div>
+            <div class="bubble">
+              <p class="d-en">Hello.</p>
+              <p class="d-nu">Maalɛ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">What is your name?</p>
+              <p class="d-nu">Cɔal kɛ ciötdu i̱di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Douglas</div>
+            <div class="bubble">
+              <p class="d-en">My name is Douglas. What is your name?</p>
+              <p class="d-nu">Ciötdä ɛ Douglath. Cɔal kɛ ciötdu i̱di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">My name is Nyachudier. Where are you from?</p>
+              <p class="d-nu">Ciötdä ɛ Nyacudier. Bä ji̱n ni̱kä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Douglas</div>
+            <div class="bubble">
+              <p class="d-en">I am from Chicago.</p>
+              <p class="d-nu">Bä ɣän kä Ci-ka-gö.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">Where is Chicago?</p>
+              <p class="d-nu">Ci-ka-gö tëë ni̱kä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Douglas</div>
+            <div class="bubble">
+              <p class="d-en">Chicago is in the USA.</p>
+              <p class="d-nu">Ci-ka-gö tëë kä Mɛrkɛm.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">Oh. What job do you do?</p>
+              <p class="d-nu">ÖƔ. La lätdi̱ ni̱ la̱t ŋu?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Douglas</div>
+            <div class="bubble">
+              <p class="d-en">I am an English Teacher.</p>
+              <p class="d-nu">Ɛ ɣän Ŋi̱i̱c Thuɔk Kawaay.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">It’s nice to meet you!</p>
+              <p class="d-nu">Ci̱ lɔcdä tɛɛth kɛ ɣöö cä jëk kɛ ji̱!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Douglas</div>
+            <div class="bubble">
+              <p class="d-en">Nice to meet you, too!</p>
+              <p class="d-nu">Ci̱ lɔcdä tɛɛth kɛ ɣöö cä jëk kɛ ji̱, bä!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dialogue-group">
+<div class="dialogue-subtitle">Dialogue 3: Talking to Dad about the Foreigner</div>        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">Did you ask him questions?</p>
+              <p class="d-nu">Ji̱n ci̱ jɛ thiec kɛ thiecni̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">Yes, I did. His name is Douglas and he is from Chicago.</p>
+              <p class="d-nu">Ɣää, cɛ jɛ thiec. Ciötdɛ ɛ Douglath kä jɛn bëë kä Ci-ka-gö.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">Where is Chicago?</p>
+              <p class="d-nu">Ci-ka-gö tëë ni̱kä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">Chicago is from USA. He is an English teacher.</p>
+              <p class="d-nu">Ci-ka-gö tëë kä Mɛrkɛm. Jɛn ɛ ŋi̱i̱c Thuɔk Kawaay.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">How old is he?</p>
+              <p class="d-nu">Jɛn tëë run di̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyachudier</div>
+            <div class="bubble">
+              <p class="d-en">I forgot to ask him.</p>
+              <p class="d-nu">Ci̱ wi̱c dä ruëëc kɛ ɣöö dëë jɛ thiec.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2 · Lesson 12</span></div>
+</div>
+<!-- ============ LESSON 13 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 2</span>
+      <h2 class="lesson-title">Borrowing a Pencil</h2>
+    </div>
+    <span class="lesson-badge">Lesson 13</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyak</div>
+            <div class="bubble">
+              <p class="d-en">I forgot to bring my pencil box. Can I borrow a pencil, Nyayop?</p>
+              <p class="d-nu">Cä jɛ pa̱l ruëëc ɛn ɣöö no̱ŋ ɣän thanduk galamni jiath dä. /Ci̱ ɣän galam jiath dee ka̱n, Nyayop?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyayop</div>
+            <div class="bubble">
+              <p class="d-en">I am sorry, Nyak. I don’t lend my pencils. I will sell you a pencil for 10 dollars.</p>
+              <p class="d-nu">Päli̱ ɣä i̱kä, Nya̱a̱k. /Cä galamni̱ kä a gua̱a̱lä. Bi̱ ɣän galam jiaath kɔak kä ji̱ kɛ yio̱w da̱ŋ wäl.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyak</div>
+            <div class="bubble">
+              <p class="d-en">I don’t have 10 dollars.</p>
+              <p class="d-nu">Thiɛlɛ ɣä yiöw da̱ŋ wäl.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyayop</div>
+            <div class="bubble">
+              <p class="d-en">Sorry. Next time don’t forget your pencil box.</p>
+              <p class="d-nu">Rutdɛ. Kɛ cäŋ mi dɔ̱ŋ cu ro̱o̱m galamni̱ du päl ruëëc.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyak</div>
+            <div class="bubble">
+              <p class="d-en">You don’t have to be so selfish!</p>
+              <p class="d-nu">/Cu rɔ jak kä bi a reel!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you lend to your friends?</span>
+          <span class="q-nu">Ɛŋu mi la ji̱n a käm mäthni̱ ku?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What should you do if you forget your pencil?</span>
+          <span class="q-nu">Ɛŋu mi deri̱ lɛl mi ci̱ ji̱n galam jiaathdu pa̱l bath?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Are you a selfish, or do you share?</span>
+          <span class="q-nu">Ɛ ji̱n reel, kiɛ la ji̱n ɛ muc?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2 · Lesson 13</span></div>
+</div>
+<!-- ============ LESSON 14 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 2</span>
+      <h2 class="lesson-title">Asking for Help</h2>
+    </div>
+    <span class="lesson-badge">Lesson 14</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Gatwech</div>
+            <div class="bubble">
+              <p class="d-en">Let’s ride our bicycles to the park.</p>
+              <p class="d-nu">Ɛ kɔn jio̱k thilikni̱ kɔn gɛr wi̱i̱ kuëër.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gatuor</div>
+            <div class="bubble">
+              <p class="d-en">I don’t think I can go. My mother said that a storm is coming today. We should stay home.</p>
+              <p class="d-nu">/Ci̱ ɣän ɛ guic i bä wä. Maar cɛ wä thul bëëkɛ ɛn walɛ. Gɔaa ɣöö dënɛ te cieŋ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Gatwech</div>
+            <div class="bubble">
+              <p class="d-en">Oh, come on, Are you afraid of the rain.</p>
+              <p class="d-nu">Öɣ, A ben ni̱ ji̱n, dual ji̱n kɛ nhiaal.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gatuor</div>
+            <div class="bubble">
+              <p class="d-en">I’m not afraid of the rain, but I’m afraid of the lightning.</p>
+              <p class="d-nu">/Ci̱ ɣän dual kɛ nhial, kuɛ la ɣöö dual ɣän kɛ ma̱a̱r nhial.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Gatwech</div>
+            <div class="bubble">
+              <p class="d-en">Oh. I forgot about the lightning. You’re probably right. We should stay home.</p>
+              <p class="d-nu">Ööw, Ci̱ wi̱c dä ruëëc kɛ ma̱a̱r nhial. Ji̱n ti̱i̱ ni̱ cuɔ̱ɔ̱ŋ. Gɔaa ɣöö dënɛ te cieŋ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you see and hear during a storm?</span>
+          <span class="q-nu">Ɛŋu mi̱ deri̱ nɛn kä deri̱ liŋ kɛ gua̱a̱th in put thul.</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What are you afraid of? Are you afraid of lightning?</span>
+          <span class="q-nu">Ɛŋu dual kɛ ji̱? Dual ji̱n kɛ ma̱a̱r nhial?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Why do you think rain is good? Why do you think rain is bad?</span>
+          <span class="q-nu">Ɛŋu gui̱ci̱ ɣöö nhial gɔaaɛ ɔ? Ɛŋu gui̱ci̱ ɣöö nhial jiäkɛ ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you like to do when there is a storm?</span>
+          <span class="q-nu">Ɛŋu la nhɔk ji̱n lätni̱ dɛ mi̱ ci̱ ɣɔw te kɛ nhiaal.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The boy buys flowers to give to his mother.</span>
+          <span class="p-nu">Ɛn dho̱o̱l kɔkɛ gaakni̱ ti̱ tho̱pɛ man.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The student has a girlfriend.</span>
+          <span class="p-nu">Ɛn gat duël gɔ̱rä tëë kɛ luum.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I forget to bring my pencil.</span>
+          <span class="p-nu">La wi̱c dä a ruec kɛ no̱o̱ŋ galamä dä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I will sell you a pencil for 10 dollars.</span>
+          <span class="p-nu">Ɣän bä galam kɔak kä ji̱ kɛ yio̱w da̱ŋ wäl.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The girls practice English with the foreigner.</span>
+          <span class="p-nu">Kɛn guaar cuɔmkɛ Thok Kawaay kɛɛl kɛ ram mi̱ juɔ̱r.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The man lives in USA, but the woman lives Uganda.</span>
+          <span class="p-nu">Ɛn wut cieŋɛ kä Mɛrkɛm kuɛ la ɣöö ciek cieŋɛ kä Yuganda.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">There is a storm, so I don’t want to play outside.</span>
+          <span class="p-nu">Te ɣɔw kɛ thul, /cä go̱r kɛ ŋar raar.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2 · Lesson 14</span></div>
+</div>
+<!-- ============ LESSON 15 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 2</span>
+      <h2 class="lesson-title">Valentine’s Day</h2>
+    </div>
+    <span class="lesson-badge">Lesson 15</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">What are you doing, Wal?</p>
+              <p class="d-nu">Ɛŋu lɛli̱ mɔ, Wäl?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Wal</div>
+            <div class="bubble">
+              <p class="d-en">I am buying a flowers to give my mother.</p>
+              <p class="d-nu">Ɣän kökä kɛ gaakni ti ka̱mä maar.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">Why are you buying flowers for your mother?</p>
+              <p class="d-nu">Ɛŋu ko̱k ji̱n muɔɔr ikä kɛ gaakni̱ kɛ jɛ ɔ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Wal</div>
+            <div class="bubble">
+              <p class="d-en">Because today is Valentine’s day.</p>
+              <p class="d-nu">Ɛ ɣöö ɛn walɛ ɛ Cäŋ Nho̱kä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">Oh, I forget! I should buy some flower for my girlfriend.</p>
+              <p class="d-nu">Ööw, Cä jɛ pa̱l ruëc! dëë luumdä ko̱k i̱kä kɛ gaakni.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Wal</div>
+            <div class="bubble">
+              <p class="d-en">Do you have a girlfriend?</p>
+              <p class="d-nu">Ji̱n ti̱i̱ kɛ luum?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">Yes, but don’t tell anybody!</p>
+              <p class="d-nu">Ɣää, kuɛ la ɣöö cu jɛ lär ran!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Do you know anybody who has a boyfriend or girlfriend?</span>
+          <span class="q-nu">Tëë kɛ ram mi ŋäci̱ mi te kɛ go̱o̱r kiɛ luum?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is a good gift for Valentine’s Day?</span>
+          <span class="q-nu">Ɛ min diɛn la muc mi gɔaa kɛ kui̱ Ca̱ŋ Nho̱kä?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Why do girls like flowers?</span>
+          <span class="q-nu">Ɛŋu mɔ la nhɔk nyier gaakni̱ ɔ?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">He buys flowers for his girlfriend.</span>
+          <span class="p-nu">Jɛn ko̱kɛ gaakni luumdɛ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The dog runs with the cat.</span>
+          <span class="p-nu">Ɛn ji̱o̱k riŋɛ kɛɛl kɛ nyaaw.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I practice baseball after school.</span>
+          <span class="p-nu">La cuɔmä rɔ kɛ ŋar kurɛkä piɛny kɛ kɔr duëël gɔ̱rä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I have a birthday present for my mother.</span>
+          <span class="p-nu">Ta̱a̱ kɛ muc ca̱ŋdäpä kɛ kui̱ maar.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Can I borrow a pencil?</span>
+          <span class="p-nu">Ɣän dëë galam jiaath ka̱n?</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I hope I can go to Gambella.</span>
+          <span class="p-nu">Ɣän guiecä jɛ dëë wä kä Gambella.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Duol likes to save money, but his sister likes to spend money.</span>
+          <span class="p-nu">Duɔl nhɔkɛ tɔ̱a̱w yio̱o̱ni̱, kuɛ la ɣöö nyiman nhɔkɛ riëw yio̱o̱ni̱.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2 · Lesson 15</span></div>
+</div>
+<!-- ============ LESSON 16 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 2</span>
+      <h2 class="lesson-title">Bookstore Trip</h2>
+    </div>
+    <span class="lesson-badge">Lesson 16</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">Hey Bol, do you want to go to the bookstore with me?</p>
+              <p class="d-nu">Ɣëy Bol, Go̱ri̱ wä gua̱th ko̱kä buɔkni̱ kɛɛl kɛ ɣä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Bol</div>
+            <div class="bubble">
+              <p class="d-en">Okay. My mother gave me five dollars. I can buy a comic book.</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱. Maar cɛ ɣä moc kɛ yio̱w da̱ŋ dhieec. Ɣän dëë bok ca̱a̱pni wä kɔk.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">I don’t like to read comic books. I like to read history books.</p>
+              <p class="d-nu">Ɣän cä bok dɔaali̱ a nhɔakä. Ɣän la nhɔakä ni kuën buɔkni di̱kturi̱ ruacni.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Bol</div>
+            <div class="bubble">
+              <p class="d-en">I think history books are boring, but comic books are fun.</p>
+              <p class="d-nu">Ɣän guicä jɛ i̱ buɔkni di̱kturi̱ ruacni̱ kɛ ti̱ ŋɔ̱ɔ̱ŋ lɔc nath, dundɛ ɣöö buɔkni̱ dɔali kɛ ti̱ tɛth lɔc nath.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Buay</div>
+            <div class="bubble">
+              <p class="d-en">Everyone is different.</p>
+              <p class="d-nu">Naath diaal kɛ gööl.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Where do Bol and Buay want to go?</span>
+          <span class="q-nu">Ɛ winith go̱o̱r Bol kɛnɛ Buay wä thi̱n?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What kind of books does Buay like to read?</span>
+          <span class="q-nu">Kɛ buɔkni tin kiɛn nhɔk Buay ni kuën diɛn ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What kind of books do you like to read?</span>
+          <span class="q-nu">Kɛ buɔkni tin tith nhɔki̱ kuën diɛn ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you think is boring?</span>
+          <span class="q-nu">Ɛ ŋu guici̱ i̱ ɛ mi̱ ŋɔ̱ɔ̱ŋ lɔc nath?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you think is fun?</span>
+          <span class="q-nu">Ɛ ŋu guici̱ i̱ ɛ mi̱ tɛth lɔc nath</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The dog bites the boy.</span>
+          <span class="p-nu">Jio̱k kacɛ dho̱o̱l.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I need more money.</span>
+          <span class="p-nu">Ɣän go̱o̱rä yio̱w kɔ̱kiɛn.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The bathroom is too dirty.</span>
+          <span class="p-nu">Duel puɔkä ɛ mi̱ jiääk ɛlɔ̱ŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Bille borrows a pencil everyday.</span>
+          <span class="p-nu">Bilɛ la limɛ kɛ galam jiath ni ciaŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Tennis is my favorite sport.</span>
+          <span class="p-nu">Tɛnnith ɛ ŋarä min cɛ tuɔm lɔcdä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The foreigner practices English every afternoon.</span>
+          <span class="p-nu">Ram mi röl comɛ rɔ kɛ Thok Nath kɛ bua̱k ca̱ŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Everyone is different.</span>
+          <span class="p-nu">Naath diaal kɛ gööl.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Jock and Nyajany ride their bicycles on the weekend.</span>
+          <span class="p-nu">Jɔk kɛnɛ Nyɛja̱ny gɛ̈rkɛ jio̱k thilikni kiɛn kɛ ni̱n lɔ̱ŋä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The teacher lends pencils to the students.</span>
+          <span class="p-nu">Ŋi̱i̱c tho̱pɛ galamni̱ gaat duël gɔ̱rä.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 2 · Lesson 16</span></div>
+</div>
+<!-- ============ UNIT 3 OPENER ============ -->
+<div class="book-page" data-matter="body">
+  <div class="unit-opener">
+    <div class="unit-eyebrow">Unit 3 of 4</div>
+    <div class="unit-number">03</div>
+    <h1 class="unit-name">Weekend Adventures</h1>
+<p class="unit-local">Jäl Tɛthälɔac Kɛ Ni̱n Lɔ̱ŋä</p>    <div class="unit-lesson-list">
+      <span class="unit-lesson-chip"><b>17</b>Traveling to the USA</span>
+      <span class="unit-lesson-chip"><b>18</b>Swimming</span>
+      <span class="unit-lesson-chip"><b>19</b>Flying Kites at the Beach</span>
+      <span class="unit-lesson-chip"><b>20</b>Buying Batteries</span>
+      <span class="unit-lesson-chip"><b>21</b>I am bored!</span>
+      <span class="unit-lesson-chip"><b>22</b>Camping Trip</span>
+    </div>
+  </div>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 3</span></div>
+</div>
+
+<!-- ============ LESSON 17 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 3</span>
+      <h2 class="lesson-title">Traveling to the USA</h2>
+    </div>
+    <span class="lesson-badge">Lesson 17</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Koang</div>
+            <div class="bubble">
+              <p class="d-en">When are you going to go to the USA, Chuol?</p>
+              <p class="d-nu">Bi̱ yiɛn wä kä USA i̱ nɛy, Cuɔɔl?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Chuol</div>
+            <div class="bubble">
+              <p class="d-en">We are going to go to the USA on Friday.</p>
+              <p class="d-nu">Bi̱ nɛy wä kä USA kɛ dhieeclätni̱.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Koang</div>
+            <div class="bubble">
+              <p class="d-en">What will you do in the USA?</p>
+              <p class="d-nu">Ɛ ŋu bi̱ yiɛn ɛ wä la̱t kä USA mɔ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Chuol</div>
+            <div class="bubble">
+              <p class="d-en">We will visit my family and drive to the mountains. And maybe we will drive to Mexico.</p>
+              <p class="d-nu">Bi̱ nɛy ciëë-maari̱ wä gui̱l kä bi̱ nɛy wä päämni̱. Kä dɔ̱ŋ bi̱ nɛy wä kä Mɛkthikö.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Koang</div>
+            <div class="bubble">
+              <p class="d-en">Why do you want to go to Mexico?</p>
+              <p class="d-nu">Ɛ ŋu go̱o̱r yiɛn wä kä Mɛk-thi-kö mɔ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Chuol</div>
+            <div class="bubble">
+              <p class="d-en">We want to go shopping in Mexico.</p>
+              <p class="d-nu">Go̱o̱r nɛy wä ko̱kä kä Mɛk-thi-kö.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Koang</div>
+            <div class="bubble">
+              <p class="d-en">When are you going to come back to Taiwan?</p>
+              <p class="d-nu">Bi̱ yiɛn luny jɔk i̱ nɛy?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Chuol</div>
+            <div class="bubble">
+              <p class="d-en">We will come back to South Sudan in two weeks.</p>
+              <p class="d-nu">Bi̱ nɛy luny kä Jinub Thudan rɛy juɔkni̱ da̱ŋ rɛw.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Look at the map</span>
+          <span class="q-nu">Guic thurɛ wi̱i̱ni̱</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Find the countries: Mexico, Taiwan, USA</span>
+          <span class="q-nu">Go̱o̱rni̱ röl: Mexico, Taiwan, USA</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What countries do you want to visit?</span>
+          <span class="q-nu">Kɛ röl ti kiɛn go̱o̱ri̱ tɔ̱ i̱ bi gui̱l?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What will Chuol do in the USA?</span>
+          <span class="q-nu">Ɛ ŋu bi Cuɔɔl ɛ lɛl ɔ kä USA?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Why does Chuol want to go to Mexico?</span>
+          <span class="q-nu">Ɛ ɣöö di̱ go̱o̱r Cuɔɔl wä kä Mɛ-thi-kö kɛ jɛ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What will you do this weekend?</span>
+          <span class="q-nu">Bi̱ yiɛn ŋu lɛl kɛ ni̱n lɔ̱ŋä ɛ ti̱?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The bookstore is very far from here.</span>
+          <span class="p-nu">Luak Buɔkni ɛ mi na̱n ɛlɔ̱ŋ kɛ wanɛmɛ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Taiwan is a small country.</span>
+          <span class="p-nu">Taywan ɛ ro̱l mi̱ tɔt.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My family likes to play outside.</span>
+          <span class="p-nu">Ciëŋ maari̱ nhɔakɛ ŋar raar.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The pizza looks delicious!</span>
+          <span class="p-nu">Ɛn pidha jɔcɛ com ɛ com!</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Comic books are fun to read.</span>
+          <span class="p-nu">Buɔkni dɔaali̱ kɛ ti tɛth lɔc nath kɛ kuën.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 3 · Lesson 17</span></div>
+</div>
+<!-- ============ LESSON 18 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 3</span>
+      <h2 class="lesson-title">Swimming</h2>
+    </div>
+    <span class="lesson-badge">Lesson 18</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Mày</div>
+            <div class="bubble">
+              <p class="d-en">Where are you going with that towel, Jɔk?</p>
+              <p class="d-nu">Ji̱n wi̱i̱ ni̱kä kɛ bi̱i̱ puɔkä ɛmɔ, Jɔk?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jɔk</div>
+            <div class="bubble">
+              <p class="d-en">I’m going to the swimming pool. I always go swimming on Saturdays.</p>
+              <p class="d-nu">Ɣän wa̱a̱ puul kët. Ɣän la këtä ni ciaŋ kɛ bäkɛllätni̱.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Mày</div>
+            <div class="bubble">
+              <p class="d-en">Can I go swimming with you?</p>
+              <p class="d-nu">Ɣän dëë wä kɛt kɛɛl kɛ ji̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jɔk</div>
+            <div class="bubble">
+              <p class="d-en">Is it okay with your mother?</p>
+              <p class="d-nu">Ɛ mi̱ gɔaa kä muɔɔr?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Mày</div>
+            <div class="bubble">
+              <p class="d-en">Yes. I’m sure it’s okay. I got an A on my math test, so she told me I can play this afternoon.</p>
+              <p class="d-nu">Ɣää. Ɣän ŋa̱cä jɛ ɛ ɣöö ɛn mi̱ gɔaa. Cä thëm kuɛ̈ɛ̈ni̱dä la̱t agɔaa, kä maar cɛ ɣä cu jiök i̱ bä ŋar kɛ thiaŋ ɛmɛ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jɔk</div>
+            <div class="bubble">
+              <p class="d-en">Okay, get your swimsuit and towel, and let’s go!</p>
+              <p class="d-nu">Gɔaaɛ, käni bi̱i̱ kët du kɛnɛ bi̱i̱ puɔkä du, kä can wä!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Can you swim?</span>
+          <span class="q-nu">Ji̱n deri̱ kɛt?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Where can you go swimming? When?</span>
+          <span class="q-nu">Ji̱n deri̱ wä kɛt winith? i̱ nɛy?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you do in the afternoon?</span>
+          <span class="q-nu">Ɛ ŋu la läti kɛ thiaŋ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">When do you use a towel?</span>
+          <span class="q-nu">Ɛ gua̱a̱th indiɛn la lätdi̱ kɛ bi̱i̱ puɔkä ɔ?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I am going to the swimming pool.</span>
+          <span class="p-nu">Ɣän wa̱a̱ puul kët.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My mother told me that I could play this afternoon.</span>
+          <span class="p-nu">Maar cɛ ɣä jiök i̱ bä ŋar kɛ thiaŋ ɛmɛ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My swimsuit and towel are in my bedroom.</span>
+          <span class="p-nu">Bi̱i̱-kët dä kɛnɛ bi̱i̱-puɔkä dä tekɛ rɛy duëël tɔ̱ɔ̱cä dä.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My cat is sick, so it doesn’t want to eat food.</span>
+          <span class="p-nu">Nyaaw dä tëë jue̱y, kä kɛ kui̱ ɛmɔ cɛ ca̱m kua̱n go̱r.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">She likes to listen to music.</span>
+          <span class="p-nu">Jɛn nhɔkɛ ɣöö bɛ tuar liŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">David finishes his homework every day.</span>
+          <span class="p-nu">Dee-bid thukɛ la̱tciëŋdɛ ni̱ ciaŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Nyagoa can swim, but she said the water is too cold.</span>
+          <span class="p-nu">Nyagɔa derɛ kɛt, dundɛ ɣöö cɛ wee i̱ pi̱w kɔ̱ckɛ ɛlɔ̱ŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My little brother thinks comic books are interesting.</span>
+          <span class="p-nu">Dämaar in tɔt guicɛ jɛ i̱ buɔkni̱ dɔaali̱ gɔwkɛ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I hope I can go to Mexico someday.</span>
+          <span class="p-nu">Ɣän guiɛcä jɛ bä rɔ luäŋ kɛ wä Mɛk-thi-kö cäŋkɛl.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Can you lend me your pencil, please?</span>
+          <span class="p-nu">Ji̱n deri̱ ɣä ka̱m kɛ galam jiaath du, ää?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 3 · Lesson 18</span></div>
+</div>
+<!-- ============ LESSON 19 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 3</span>
+      <h2 class="lesson-title">Flying Kites at the Beach</h2>
+    </div>
+    <span class="lesson-badge">Lesson 19</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Puoch</div>
+            <div class="bubble">
+              <p class="d-en">What are you doing this afternoon?</p>
+              <p class="d-nu">Ɛ ŋu wi̱i̱ lɛl ɔ kɛ thiaŋ ɛmɛ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gai</div>
+            <div class="bubble">
+              <p class="d-en">I plan to go to the beach.</p>
+              <p class="d-nu">Ɣän carä wä rɛy litdä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Puoch</div>
+            <div class="bubble">
+              <p class="d-en">Are you going to play in the sand and make sand castles?</p>
+              <p class="d-nu">Wi̱i̱ ŋar rɛy litdä kä bi duël litdä wä la̱t?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gai</div>
+            <div class="bubble">
+              <p class="d-en">I want to fly my new kite, so I probably won’t have time to play in the sand.</p>
+              <p class="d-nu">Ɣän göörä ɣöö bä käätdä min pen raar jak kä pär kɛ nhial, kä kɛ kui̱c ɛmɔ dɔ̱ŋ bä thiɛl gua̱a̱th kɛ ŋar rɛy litdä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Puoch</div>
+            <div class="bubble">
+              <p class="d-en">I have a kite, too! It’s not new, but it has 2 strings, and it’s very fast!</p>
+              <p class="d-nu">Ɣän ta̱a̱ kɛ käät bä! /Ciɛ mi pen raar, dundɛ ɣöö tëkɛ kɛ dep da̱ŋ rɛw, kä pɛ̈thɛ ɛlɔ̱ŋ!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gai</div>
+            <div class="bubble">
+              <p class="d-en">Do you want to come with me?</p>
+              <p class="d-nu">Ji̱n go̱o̱ri̱ ɣöö bi̱ ben kɛɛl kɛ ɣä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Puoch</div>
+            <div class="bubble">
+              <p class="d-en">Sure! Let’s go!</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱n! Canɛ wä!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you plan to do tomorrow?</span>
+          <span class="q-nu">Ɛ ŋu go̱o̱ri̱ i̱ bi lɛl i̱ruun?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you see and do at the beach?</span>
+          <span class="q-nu">Ɛ ŋu mi deri̱ nɛn kä deri̱ lɛl rɛy litdä?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Where can you fly kites?</span>
+          <span class="q-nu">Ɛ winith deri̱ ka̱t jakä jäl kɛ nhial thi̱n ɔ?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 3 · Lesson 19</span></div>
+</div>
+<!-- ============ LESSON 20 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 3</span>
+      <h2 class="lesson-title">Buying Batteries</h2>
+    </div>
+    <span class="lesson-badge">Lesson 20</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">Are you going somewhere?</p>
+              <p class="d-nu">Te ji̱n kɛ gua̱a̱th mi̱ wi̱i̱ thi̱n?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyepay</div>
+            <div class="bubble">
+              <p class="d-en">I’m on my way to the convenience store to buy some batteries for my TV remote control.</p>
+              <p class="d-nu">Ɣän wa̱a̱ kä thuk ko̱kä kɛ ɣöö bä dɛy kɔk kɛ kui̱ geerä TV-kä dä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">Can you do me a favor? Can you buy some instant noodles for me?</p>
+              <p class="d-nu">Ji̱n deri̱ ɣä luäk? Ji̱n deri̱ nudäl kök ɣä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyepay</div>
+            <div class="bubble">
+              <p class="d-en">Sure. But I don’t have enough money.</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱n. Duundɛ ɣöö ɣän cä tekɛ yio̱w ti̱ ro̱ŋ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Dad</div>
+            <div class="bubble">
+              <p class="d-en">Here’s the five dollars.</p>
+              <p class="d-nu">Nɛmɛ kɛ yio̱w da̱ŋ dhieec.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyepay</div>
+            <div class="bubble">
+              <p class="d-en">Okay. I’ll be right back.</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱. Ɣän bä luny jɔk kɛ pɛ̈th.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What things have a remote control?</span>
+          <span class="q-nu">Kɛ ŋɔaani ti̱ kiɛn tin tekɛ geer?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you buy in a convience store?</span>
+          <span class="q-nu">Ɛ ŋu mi deri̱ kɔk kä thuk ko̱kä?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What favors can you do for your friends and family?</span>
+          <span class="q-nu">Ɛ luäk ŋu deri̱ la̱t kɛ kui̱ määthni̱ku kɛnɛ ji̱ ciëëŋdu?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 3 · Lesson 20</span></div>
+</div>
+<!-- ============ LESSON 21 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 3</span>
+      <h2 class="lesson-title">I am bored!</h2>
+    </div>
+    <span class="lesson-badge">Lesson 21</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyagogo</div>
+            <div class="bubble">
+              <p class="d-en">I am bored. Let’s do something fun!</p>
+              <p class="d-nu">Lɔcdä cɛ ŋɔ̱a̱a̱ŋ. Can duɔ̱ɔ̱r mi̱ tɛth lɔaac nath la̱t!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakuoth</div>
+            <div class="bubble">
+              <p class="d-en">Okay. Let’s do a puzzle.</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱. Can lät kɛ pudhäl.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyagogo</div>
+            <div class="bubble">
+              <p class="d-en">Doing a puzzle is boring!</p>
+              <p class="d-nu">Lätni̱ pudhälä ɛ mi̱ ŋɔ̱ɔ̱ŋ lɔc nath!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakuoth</div>
+            <div class="bubble">
+              <p class="d-en">Okay. Let’s listen to music!.</p>
+              <p class="d-nu">Can liɛŋ kɛ diit</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyagogo</div>
+            <div class="bubble">
+              <p class="d-en">Listening to music is boring!</p>
+              <p class="d-nu">Lieŋ tuaari̱ ŋɔ̱ŋɛ naath</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakuoth</div>
+            <div class="bubble">
+              <p class="d-en">Okay. Let’s play a video game!</p>
+              <p class="d-nu">Can ŋar vi̱di̱ö-kä ŋaar.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyagogo</div>
+            <div class="bubble">
+              <p class="d-en">I want to play outside, not inside.</p>
+              <p class="d-nu">Göörä ɣöö bä ŋar raar, ɛ /ci̱ mɔ a rɛc ɔ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakuoth</div>
+            <div class="bubble">
+              <p class="d-en">Let’s play with fireworks!</p>
+              <p class="d-nu">Can ŋar kɛ mac ŋarä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyagogo</div>
+            <div class="bubble">
+              <p class="d-en">Playing with fireworks is dangerous.</p>
+              <p class="d-nu">Ɛn ŋar kɛ mac ɛ mi̱ dee riɛk la̱t.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyakuoth</div>
+            <div class="bubble">
+              <p class="d-en">Okay. Let’s go to the park and play catch with Nyamataar.</p>
+              <p class="d-nu">Can wä wi̱i̱ kuëër kä banɛ ŋar kɛ nuaat kɛɛl kɛ Nyamataar.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyagogo</div>
+            <div class="bubble">
+              <p class="d-en">That is a great idea! </p>
+              <p class="d-nu">Ɛn nɔmɔ ɛ ca̱r mi̱ gɔa!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you do when you are bored?</span>
+          <span class="q-nu">Ɛ ŋu mi̱ la lɛli̱ mi̱ ci̱ lɔcdu ŋɔ̱a̱a̱ŋ</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you do outside?</span>
+          <span class="q-nu">Ɛ ŋu mi̱ deri̱ la̱t raar?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you do inside?</span>
+          <span class="q-nu">Ɛ ŋu mi̱ deri̱ la̱t rɛc ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What things are dangerous?</span>
+          <span class="q-nu">Kɛ ŋuuni̱ dee riɛk la̱t tɔ̱?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Listening to music is my hobby!</span>
+          <span class="p-nu">Lieŋ din ɛ ciaaŋ dä</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Playing with fireworks is dangerous.</span>
+          <span class="p-nu">Ɛn ŋar kɛ mac ɛ mi̱ dee riɛk la̱t.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Eating fruit is healthy</span>
+          <span class="p-nu">Ca̱m dɛɛyni̱ jiɛn tëë pual pua̱a̱ny.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Practicing English helps me to get good grade.</span>
+          <span class="p-nu">Ɛn ŋi̱i̱cni̱ kärɔa kɛ thok kaway luäkɛ ɣä kɛ jek grade-ä mi̱ gɔaa.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Writing homework is boring.</span>
+          <span class="p-nu">Gɔ̱a̱r la̱tciëŋä ɛ mi̱ ŋɔ̱ɔ̱ŋ naath.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Watching TV is not very fun.</span>
+          <span class="p-nu">Guiec TV-kä /cɛ ken /cɛ gɔaa.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Reading comic books is one of my hobbies</span>
+          <span class="p-nu">Kuën buɔkni̱ ca̱a̱pni̱ ɛ kɛl kä ciɛŋ kä.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 3 · Lesson 21</span></div>
+</div>
+<!-- ============ LESSON 22 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 3</span>
+      <h2 class="lesson-title">Camping Trip</h2>
+    </div>
+    <span class="lesson-badge">Lesson 22</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyawang</div>
+            <div class="bubble">
+              <p class="d-en">Do you enjoy drawing picture?</p>
+              <p class="d-nu">Ji̱n jeki̱ gɔɔydɛ ɛn thuɔ̱r thurɛni̱</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyabhan</div>
+            <div class="bubble">
+              <p class="d-en">Yes, I do. Drawing pictures is my favorite hobby.</p>
+              <p class="d-nu">Ɣää, jëkä jɛ. Thuɔ̱r thurɛni̱ ɛ la̱tdä mi̱ nhɔakä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyawang</div>
+            <div class="bubble">
+              <p class="d-en">What kind of things do you like to draw?</p>
+              <p class="d-nu">Kɛ ŋuuni̱ nhɔki̱ thuɔ̱riɛn mɔ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyabhan</div>
+            <div class="bubble">
+              <p class="d-en">I like to draw houses, trees, and animals. Would you like to see my sketch book?</p>
+              <p class="d-nu">La nhɔakä thuɔ̱r ciëëni̱ kɛnɛ jiɛn, kɛ ley. Deri̱ bok thurä dä guic?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyawang</div>
+            <div class="bubble">
+              <p class="d-en">Sure. Wow! You can draw very well! This dolphin looks like a real dolphin!</p>
+              <p class="d-nu">Ɛ puc. Ööw! Luäŋi̱ thuɔ̱r ɛ gɔaa. Dɔlpin (rec) ɛmɛ cetdɛ ni̱ kɛ dɔlpin in thuɔ̱k thuɔ̱k.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Nyabhan</div>
+            <div class="bubble">
+              <p class="d-en">Thank you. I like to practice drawing every day after I do my homework. My parents say that I have a lot of talent.</p>
+              <p class="d-nu">Luɔ̱cä ji̱ tɛ̈thlɔaac. La nhɔakä ɣöö bä rɔ dä com kɛ thuɔ̱r ni ciaŋ kɛ kɔr la̱t la̱tciëŋ dä. Diëëthkä ɛ kɛni̱ ɛ ɣän ram te pɛ̈l la̱t duɔ̱rä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyawang</div>
+            <div class="bubble">
+              <p class="d-en">I agree with your parents. You are a talented artist.</p>
+              <p class="d-nu">Ma̱tdä kɛ diëëthku. Ɛ ji̱n ram te pɛ̈l la̱t duɔ̱rä.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is your favorite hobby?</span>
+          <span class="q-nu">Ɛ ŋu la la̱t ciɛŋä du?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you practice doing? Are you talented?</span>
+          <span class="q-nu">Ɛ ŋu la comi̱ rɔ kɛ lätni̱ jɛ? Ji̱n ti̱i̱ kɛ ŋäc luäŋä la̱t duɔ̱rä?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do your parents say about you?</span>
+          <span class="q-nu">Ɛ ŋu la diëëthku jɛ a laar kɛ kui̱ du?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Jack reads a book every day.</span>
+          <span class="p-nu">Jak kuɛnɛ buɔkni̱ ni ciaŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">My grandparents agree with my parents.</span>
+          <span class="p-nu">Day dayni̱ mätkɛ kɛ diëthkä</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Nyabol and Nyaduoth practice piano every afternoon.</span>
+          <span class="p-nu">Nyabol kɛnɛ Nyɛduɔth la cuɔmkɛ rɔ̱ kɛ puɔ̱t pianö kɛ cäŋ däär ni ciaŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Listening to music helps me go to sleep.</span>
+          <span class="p-nu">Lieŋ din jakɛ raan kä wä ni̱n.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Playing tennis is Bang’s hobby.</span>
+          <span class="p-nu">Ŋar tinnɛthä ɛ Buŋ baŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Nyaluak draws pictures in her sketch book.</span>
+          <span class="p-nu">Nyɛluaak thurɛ thurɛni̱ rɛy buɔk thuräkä dɛ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Pal walks to convenience store to buy instant noodles.</span>
+          <span class="p-nu">Pal wëë kä thuk in tɔt kɛ ɣöö bɛ kɔk kɛ nudäl-ni̱.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Jany thinks history book are interesting.</span>
+          <span class="p-nu">Ja̱ny carɛ jɛ i̱ buɔkni̱ di̱kturi̱ kɛ ti̱ gɔw ɛlɔ̱ŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Can I borrow your English book, please?</span>
+          <span class="p-nu">Cä bok du dee naŋ, la̱ŋä ji̱?</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Jal said a funny joke in school today.</span>
+          <span class="p-nu">Ci̱ ja̱l muɔŋ dɔaali̱ lat duel gɔ̱rä ɛn walɛ.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 3 · Lesson 22</span></div>
+</div>
+<!-- ============ UNIT 4 OPENER ============ -->
+<div class="book-page" data-matter="body">
+  <div class="unit-opener">
+    <div class="unit-eyebrow">Unit 4 of 4</div>
+    <div class="unit-number">04</div>
+    <h1 class="unit-name">Everyday Fun</h1>
+<p class="unit-local">Nyin Tɛthä Ciaŋ Ciaŋ</p>    <div class="unit-lesson-list">
+      <span class="unit-lesson-chip"><b>23</b>The Birthday Song</span>
+      <span class="unit-lesson-chip"><b>24</b>The Fridge</span>
+      <span class="unit-lesson-chip"><b>25</b>My Secret</span>
+      <span class="unit-lesson-chip"><b>26</b>Haircut</span>
+      <span class="unit-lesson-chip"><b>27</b>Paper Airplanes</span>
+      <span class="unit-lesson-chip"><b>28</b>Fly Away!</span>
+      <span class="unit-lesson-chip"><b>29</b>Trashcan Duoth</span>
+      <span class="unit-lesson-chip"><b>30</b>Maps</span>
+    </div>
+  </div>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4</span></div>
+</div>
+
+<!-- ============ LESSON 23 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 4</span>
+      <h2 class="lesson-title">The Birthday Song 🎂</h2>
+    </div>
+    <span class="lesson-badge">Lesson 23</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyaluaal</div>
+            <div class="bubble">
+              <p class="d-en">Guess what! Today is my birthday! My parents will give me a cake and ice cream tonight! And they will also sing the Happy Birthday song and give me some gifts!</p>
+              <p class="d-nu">Ŋäci̱ ŋu! Ɛn walɛ ɛ cäŋ däpä dä! Diëëthkä bi kɛ ɣä moc kɛ këk kɛnɛ Iath-krim ɛn thiaaŋni̱! Kä bi kɛ kɛt kɛ Dit Ca̱ŋ Däpä kä bikɛ ɣä moc kɛ muc!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Panom</div>
+            <div class="bubble">
+              <p class="d-en">I’ll sing the Happy Birthday to you!</p>
+              <p class="d-nu">Bä ji̱ kët Dit Ca̱ŋ Däpä!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyaluaal</div>
+            <div class="bubble">
+              <p class="d-en">Thanks!</p>
+              <p class="d-nu">Ci̱ lɔc dä tɛɛth!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Panom</div>
+            <div class="bubble">
+              <p class="d-en">Happy Birthday to you!<br>You live in a zoo!<br>You look like a monkey<br>And you smell like one too!</p>
+              <p class="d-nu">A lɔcdu tɛth kɛ Cäŋ däpä du!<br>Ji̱n cieŋi̱ gua̱th leyni̱!<br>Ce̱tdi̱ ni kɛ gɔɔk!<br>Ŋuänyi̱ cetni̱ kɛ kɛl bä!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyaluaal</div>
+            <div class="bubble">
+              <p class="d-en">That’s not a nice song!</p>
+              <p class="d-nu">Ɛn nɔmɔ /ciɛ dit mi̱ gɔaa!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Panom</div>
+            <div class="bubble">
+              <p class="d-en">I am Just kidding! I like to tease you.</p>
+              <p class="d-nu">Muɔŋ ni̱ ɣän! La nhɔakä ɣöö bä ji̱ lɛŋ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyaluaal</div>
+            <div class="bubble">
+              <p class="d-en">You are a mean boy!</p>
+              <p class="d-nu">Ɛ ji̱n dho̱o̱l mi nyieth nyieth!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">When is your birthday?</span>
+          <span class="q-nu">Cäŋ däpä du ɛ nɛy?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What English songs can you sing?</span>
+          <span class="q-nu">Ɛ dit thuɔk kaway in diɛn deri̱ kɛt?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What was the last gift that you got?</span>
+          <span class="q-nu">Muc ëë ci̱ jek kɛ jɔak ɛ ŋu?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you do on your birthday?</span>
+          <span class="q-nu">Ɛ ŋu la lɛli̱ kɛ cäŋ däpä du?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Do you like to tease your friends?</span>
+          <span class="q-nu">La nhɔki̱ lëŋ mäthni̱ ku?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">This car is new.</span>
+          <span class="p-nu">Thurbil ɛmɛ ɛ mi̱ pay ben raar.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">She is a funny girl.</span>
+          <span class="p-nu">Jɛn ɛ nyam mi̱ gua̱n ca̱a̱pni̱.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Paluath is tall, but Nyaliep is short.</span>
+          <span class="p-nu">Paluath bäärɛ, kuɛ la ɣöö Nyɛliep ciɛkɛ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The new car is very clean.</span>
+          <span class="p-nu">Thurbil in pay ben ɛ mi gɔaaɛ ɛlɔ̱ŋ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The fast rabbit played with the slow turtle.</span>
+          <span class="p-nu">Pɛl pɛl mi puɔl puɔl cɛ ŋar kɛ kuɛ̈ɛ̈t mi̱ niy niy.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4 · Lesson 23</span></div>
+</div>
+<!-- ============ LESSON 24 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 4</span>
+      <h2 class="lesson-title">The Fridge</h2>
+    </div>
+    <span class="lesson-badge">Lesson 24</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Bhan</div>
+            <div class="bubble">
+              <p class="d-en">What are you doing, Jock?</p>
+              <p class="d-nu">Ɛ ŋu lätdi̱ mɔ, Jɔk?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jock</div>
+            <div class="bubble">
+              <p class="d-en">I just finished my homework. Now I want to eat something.</p>
+              <p class="d-nu">Payä thuɔ̱k kɛ la̱t la̱tciëŋ dä. Täämɛ göörä ɣöö bä duɔ̱ɔ̱r cam.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Bhan</div>
+            <div class="bubble">
+              <p class="d-en">What do you want to eat?</p>
+              <p class="d-nu">Ɛ le̱ŋu go̱o̱ri̱ ca̱mdɛ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jock</div>
+            <div class="bubble">
+              <p class="d-en">I’m not sure. I want to eat pancakes, but I don’t know how to cook them.</p>
+              <p class="d-nu">Cä jɛ ŋäc. Göörä mieth kɛ pankëkni̱, dundɛ ɣöö cä tha̱t diɛn ŋäc.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Bhan</div>
+            <div class="bubble">
+              <p class="d-en">Let’s look in your refrigerator. Maybe there is something easy to cook.</p>
+              <p class="d-nu">Can rɛy talaja du guic. Dɔ̱ŋ tëë kɛ mi̱ thia̱k dɛ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Jock</div>
+            <div class="bubble">
+              <p class="d-en">Look, we have some sausage. Sausages are easy to cook.</p>
+              <p class="d-nu">Guicɛ, te kɔn kɛ thɔthëg. Thɔthëj-ni̱ kɛ ti̱ thia̱k tha̱liɛn.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Bhan</div>
+            <div class="bubble">
+              <p class="d-en">Ok. Let’s eat sausage!</p>
+              <p class="d-nu">Gɔaaɛ. Can mi̱th kɛ thɔthëj!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is easy to cook? How do you cook it?</span>
+          <span class="q-nu">Ɛ ŋu thia̱k tha̱tdɛ? La thali̱ jɛ i̱di̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is in your refrigerator?</span>
+          <span class="q-nu">Ɛ ŋu te rɛy talaja-kä du?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is your favorite food? Are there any foods you don’t like?</span>
+          <span class="q-nu">Kuän in la nhɔki̱ ɛ le̱ŋu? Tëë kɛ kuan ti̱ ci̱ go̱r?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you do after you finish your homework?</span>
+          <span class="q-nu">Ɛ le̱ŋu la lätdi̱ kɛ kɔr kä mi̱ ci̱ thuɔ̱k kɛ la̱tciëŋ du?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4 · Lesson 24</span></div>
+</div>
+<!-- ============ LESSON 25 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 4</span>
+      <h2 class="lesson-title">My Secret</h2>
+    </div>
+    <span class="lesson-badge">Lesson 25</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Chan</div>
+            <div class="bubble">
+              <p class="d-en">Hey Puot, Can I tell you a secret.</p>
+              <p class="d-nu">Nërä ji̱ Puɔ̱t, Dëë ji̱ la̱r tɛ̱̈ɛ̱̈.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Puot</div>
+            <div class="bubble">
+              <p class="d-en">Sure, I won’t tell anybody.</p>
+              <p class="d-nu">Ɛ puc, Thiɛlɛ ram bä la̱r ɛ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Chan</div>
+            <div class="bubble">
+              <p class="d-en">You have to promise not to tell anybody.</p>
+              <p class="d-nu">Yac rɔdu i̱ /ci ɛ bi̱ la̱r raan.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Puot</div>
+            <div class="bubble">
+              <p class="d-en">OK. I promise not to tell anybody.</p>
+              <p class="d-nu">Gɔaaɛ. Yacä rɔ /cä jɛ bi̱ la̱r raan.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Chan</div>
+            <div class="bubble">
+              <p class="d-en">Can I really trust you?</p>
+              <p class="d-nu">Dëë ji̱ ŋäth ɛ puc?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Puot</div>
+            <div class="bubble">
+              <p class="d-en">Yes, you can trust me. Tell your secret!</p>
+              <p class="d-nu">Jöö, Deri̱ ɣä ŋäth. Lat tɛ̱̈ɛ̱̈ du!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Chan</div>
+            <div class="bubble">
+              <p class="d-en">Ok. I don’t brush my teeth in the morning. I pretend to brush my teeth, but I don’t.</p>
+              <p class="d-nu">Ɣɔ̱ɔ̱ gɔaa. /Cä lɛc kä la tuɔthä kɛ run waŋ. La lɛ̈lä rɔ i̱ tuɔthä lɛc kä, kä /cä kɛ tuoth.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Puot</div>
+            <div class="bubble">
+              <p class="d-en">That’s disgusting! I’m going to tell my mother!</p>
+              <p class="d-nu">Ɛn nɔmɔ ɛ duŋ nyiethä! Bä wä la̱r maar!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Who do you trust?</span>
+          <span class="q-nu">Ɛ ŋa ŋäthi̱ mɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you think is disgusting?</span>
+          <span class="q-nu">Ɛ ŋu cari̱ i̱ mɔ duŋ nyiethä?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">How often do you brush your teeth?</span>
+          <span class="q-nu">La tuothi̱ lɛc ku kä di̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is Chan’s secret? Do you think it is disgusting?</span>
+          <span class="q-nu">Tɛ̱̈ɛ̱̈ Caan ɛ ŋu? Guic i̱ jɛ i̱ ɛ duŋ nyiethä?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Class Activity</div>
+    <div class="activity-box">
+      <span class="activity-mark">★</span>
+      <span class="activity-en">Play a game: Pretend to be an animal or person, and the class has to guess which animal or person you are. <br> Ŋarɛ ŋar: Lɛl rɔ ɛ la ley kiɛ raan, kä buɔ̱n ji̱ ŋi̱i̱cä ba jɛ mar ɛn ley kiɛ ram ram in la ji̱n ɔ.</span>
+    </div>
+  </section>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4 · Lesson 25</span></div>
+</div>
+<!-- ============ LESSON 26 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 4</span>
+      <h2 class="lesson-title">Haircut</h2>
+    </div>
+    <span class="lesson-badge">Lesson 26</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jany</div>
+            <div class="bubble">
+              <p class="d-en">Do you think I need a haircut?</p>
+              <p class="d-nu">Guici̱ ɛ dëë miem kä mut.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Riek</div>
+            <div class="bubble">
+              <p class="d-en">Yeah, your hair is too long. You should go to the barber shop near my house. It’s not expensive.</p>
+              <p class="d-nu">Ɣää, miem ku bärkɛ ɛ lɔ̱ŋ. Deri̱ wä luaak raam in la mut miem thiäkä dhɔaar ä. /Ci̱ yio̱w kɛ ŋuan.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jany</div>
+            <div class="bubble">
+              <p class="d-en">I don’t have any money. Can I borrow some money from you?</p>
+              <p class="d-nu">Thiɛlɛ ɣä yio̱w. Dëë dën kɛ yi̱o̱w kä ji̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Riek</div>
+            <div class="bubble">
+              <p class="d-en">I don’t have any money, either. I’m broke.</p>
+              <p class="d-nu">Thiɛlɛ ɣä yi̱o̱w. Cä waaŋ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jany</div>
+            <div class="bubble">
+              <p class="d-en">Can you give a haircut?</p>
+              <p class="d-nu">Deri̱ wi̱c mut?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Riek</div>
+            <div class="bubble">
+              <p class="d-en">Okay. I will borrow my mother’s scissors and give you a nice haircut.</p>
+              <p class="d-nu">Gɔaaɛ. Bä ŋuuk maar nööŋ kä bä wi̱c du mut a gɔaa.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Jany</div>
+            <div class="bubble">
+              <p class="d-en">No way! I was just kidding! That’s too dangerous!</p>
+              <p class="d-nu">/Cɛ dee tuɔk! Muɔɔŋni̱ ɣän! Ɛn nɔmɔ derɛ riɛk la̱t!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Who cuts your hair?</span>
+          <span class="q-nu">Ɛ ŋa la mut miem ku?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Is it safe or dangerous to cut your friend’s hair?</span>
+          <span class="q-nu">Ɛ duŋ malä kiɛ ɛ riɛk ɛn ɣöö muti̱ miem määth du?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What are some things that are expensive?</span>
+          <span class="q-nu">Kɛ tin kiɛn ŋuan yio̱w kiɛn?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4 · Lesson 26</span></div>
+</div>
+<!-- ============ LESSON 27 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 4</span>
+      <h2 class="lesson-title">Paper Airplanes ✈️</h2>
+    </div>
+    <span class="lesson-badge">Lesson 27</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Gatluak</div>
+            <div class="bubble">
+              <p class="d-en">What are you doing, Gatdet?</p>
+              <p class="d-nu">Ɛ ŋu lätdi̱ mɔ, Gatluak?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gatdet</div>
+            <div class="bubble">
+              <p class="d-en">I am using my new computer. My grandmother wants me to learn how to use a computer.</p>
+              <p class="d-nu">Ta̱a̱ tuanyä ni̱ kämputɛrä dä min pay ben raar. Madɔɔŋ go̱o̱rɛ ɣöö bä rɔ ŋieec kɛ ta̱a̱ tuanyni̱ kämputɛrä.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Gatluak</div>
+            <div class="bubble">
+              <p class="d-en">Is using a computer difficult?</p>
+              <p class="d-nu">Ɛn tuanyni̱ kämputɛrä kuɛ buɔ̱m?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gatdet</div>
+            <div class="bubble">
+              <p class="d-en">It’s a little difficult, but I think it is fun.</p>
+              <p class="d-nu">Jɛn bumɛ ɛ määth, kuɛ la ɣöö guiɛcä jɛ ɛ mi jak lɔc nath tɛth .</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Gatluak</div>
+            <div class="bubble">
+              <p class="d-en">Can you go outside and play?</p>
+              <p class="d-nu">Deri̱ wä ŋar raar?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gatdet</div>
+            <div class="bubble">
+              <p class="d-en">Yeah, what do you want to do?</p>
+              <p class="d-nu">Ɣää, Ɛ ŋu go̱ri̱ i̱ bi̱ la̱t ɔ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Gatluak</div>
+            <div class="bubble">
+              <p class="d-en">I want to go to the park and climb tall tree. We can hide in the tree and throw paper airplanes.</p>
+              <p class="d-nu">Göörä ɣöö bä wä kue̱e̱r kä bä jiath mi̱ bäär kɔt. Dee kɔn rɔ tɔ̱w rɛy jiaath kä yuor kɔn ria̱th nhiali̱ wargakni̱.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gatdet</div>
+            <div class="bubble">
+              <p class="d-en">That’s good idea. Do you have extra paper?</p>
+              <p class="d-nu">Ɛ ca̱r mi gɔaa! Ti̱i̱ kɛ warɛgak mi̱ dɔ̱ŋ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Gatluak</div>
+            <div class="bubble">
+              <p class="d-en">Yeah, I will bring my old English notebook. We can use that paper.</p>
+              <p class="d-nu">Ɣää, bä wargak buɔkgɔ̱rä thuɔk kawayni̱ dä ëë wal nööŋ. Dee kɔn lät kɛ wargak ɛmɔ.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Gatdet</div>
+            <div class="bubble">
+              <p class="d-en">Ok! Let’s go!</p>
+              <p class="d-nu">Gɔaaɛ! Can wä!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is Gatdet doing?</span>
+          <span class="q-nu">Gatdeet tëë lät ŋukä?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">How do you make a paper airplane?</span>
+          <span class="q-nu">La lätdi̱ riey nhial wargakä i̱di̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What do you think is difficult?</span>
+          <span class="q-nu">Ɛ ŋu guici̱ i̱ bum ɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What can you do on a computer?</span>
+          <span class="q-nu">Ɛ ŋu mi̱ deri̱ la̱t kä kämputɛr?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Sentence Patterns<span class="local">Do̱o̱pni̱ Rieetni̱</span></div>
+    <div class="pattern-grid">
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Using a computer is difficult.</span>
+          <span class="p-nu">Tuanyni̱ kämputɛrä bumɛ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Paper airplanes are fun.</span>
+          <span class="p-nu">Ria̱th nhiali̱ wargakni̱ tɛ̈thkɛ lo̱c nath.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I want to buy that new red car.</span>
+          <span class="p-nu">Ɣän göörä kɔk kɛ thurbil ɛ dɛ̈ɛ̈r ɛmɔ ɛ pay raar mɔ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">We can use the old paper in my English notebook.</span>
+          <span class="p-nu">Dënɛ ŋar kɛ wargak buɔk gɔ̱rä thuɔk kawayni̱ dä ëë wal.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The video game is expensive because it is new.</span>
+          <span class="p-nu">Ɛ vi̱di̱ö ŋarä tëë yio̱w ti̱ ŋuan kɛ ɣöö jɛn ɛ mi̱ pay ben raar.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Airplanes are fast, but boats are slow.</span>
+          <span class="p-nu">Ria̱th nhiali̱ kɛ pual pual, kä ria̱th yiëër kɛ dal daal.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">Don’t draw disgusting pictures!</span>
+          <span class="p-nu">/Cu thurɛ kɛ thurɛ ni̱ ti̱ /ci̱ gɔw!</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">That picture looks like a real tiger!</span>
+          <span class="p-nu">Ɛn thurɛ nɔmɔ ce̱tdɛ ni̱ kɛ kuac in thuɔ̱k thuɔ̱k!</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">I think Math is Easy.</span>
+          <span class="p-nu">Guiɛcä jɛ bok kuɛ̈ɛ̈ni̱ thia̱kɛ.</span>
+        </span>
+      </div>
+      <div class="pattern-item">
+        <span class="p-mark">·</span>
+        <span>
+          <span class="p-en">The expensive, new car is very fast.</span>
+          <span class="p-nu">Thurbil in di̱i̱t kök dɛ, in pay ben raar pɛ̈thɛ ɛlɔ̱ŋ.</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4 · Lesson 27</span></div>
+</div>
+<!-- ============ LESSON 28 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 4</span>
+      <h2 class="lesson-title">Fly Away! 🛫</h2>
+    </div>
+    <span class="lesson-badge">Lesson 28</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyabuath</div>
+            <div class="bubble">
+              <p class="d-en">Hey, Liep! Where are you going for your summer vacation?</p>
+              <p class="d-nu">Ɣëy, Liep! Bi̱ wä winith kɛ kui̱ lɔ̱ŋä du kɛ mäy?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Liep</div>
+            <div class="bubble">
+              <p class="d-en">I am going to travel to Taiwan with my parents. I get to fly across the Pacific Ocean in a big airplane!</p>
+              <p class="d-nu">Bä wä kä Tay-wan kɔnɛ maar kɛ gua̱r. Bä ja̱l kɛ nhial kɛ wi̱c Yiëër Pathipik rɛy riey nhial mi̱ di̱i̱t.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyabuath</div>
+            <div class="bubble">
+              <p class="d-en">Aren’t you scared to fly?</p>
+              <p class="d-nu">Ji̱n ci̱ dual kɛ ja̱l kɛ nhial?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Liep</div>
+            <div class="bubble">
+              <p class="d-en">No way! I think flying is fun!</p>
+              <p class="d-nu">Cɛ dee tuɔɔk! Guiɛcä jɛ ja̱l kɛ nhial jakɛ lɔc nath kä tɛth.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyabuath</div>
+            <div class="bubble">
+              <p class="d-en">Not me! I would rather take a boat.</p>
+              <p class="d-nu">Ɛ ɣöö ciɛ ɣän! Dëë ja̱l kɛ riey yiëër.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Liep</div>
+            <div class="bubble">
+              <p class="d-en">But airplanes are faster than boats. Boats are slow!</p>
+              <p class="d-nu">Kuɛ la ɣöö ria̱th nhiali̱ puɔl ni kɛn kä ria̱th yiëër. Ria̱th yiëër kɛ niɛy niɛy!</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Nyabuath</div>
+            <div class="bubble">
+              <p class="d-en">That’s true, but boats can’t fall out of the sky!</p>
+              <p class="d-nu">Ɛn nɔmɔ ɛ thuɔ̱k, kuɛ la ɣöö ri̱a̱th yiëër /ci̱kɛ dee pɛ̈ɛ̈n!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Are you scared to fly? Why? Why not?</span>
+          <span class="q-nu">Duali̱ kɛ ja̱l nhial? Duali̱ kɛ ɣöö di̱? Ci̱ dual kɛ ɣöö di̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Would you rather take a boat or an airplane?</span>
+          <span class="q-nu">Deri̱ ja̱l kɛ riäy yiëër kiɛ riey nhial?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What are some other ways to travel?</span>
+          <span class="q-nu">kɛ tin tith la dup ja̱l tin kɔ̱kiɛn?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4 · Lesson 28</span></div>
+</div>
+<!-- ============ LESSON 29 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 4</span>
+      <h2 class="lesson-title">Trashcan Duoth</h2>
+    </div>
+    <span class="lesson-badge">Lesson 29</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Maliah</div>
+            <div class="bubble">
+              <p class="d-en">Why are you hiding in the trashcan, Duoth?</p>
+              <p class="d-nu">Ɛ ŋu tɔ̱ɔ̱wi̱ rɔ rɛy duŋä di̱rä jiäkni̱, Duɔth?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Duoth</div>
+            <div class="bubble">
+              <p class="d-en">I’m hiding from my little brother.</p>
+              <p class="d-nu">Tɔ̱a̱wä rɔ kɛ dämaar in tɔt.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Maliah</div>
+            <div class="bubble">
+              <p class="d-en">Are you playing a game?</p>
+              <p class="d-nu">Ta̱yɛ ŋarä?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Duoth</div>
+            <div class="bubble">
+              <p class="d-en">No, he is very angry because I stole his candy.</p>
+              <p class="d-nu">Ɣëy, Jɛn gakɛ ɛ lɔ̱ŋ kö cä alawa dɛ kual.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Maliah</div>
+            <div class="bubble">
+              <p class="d-en">I’m confused, Duoth. You are bigger and older than him. Why are you afraid of him?</p>
+              <p class="d-nu">Gäyɛ wi̱c dɛ, Duɔth. Di̱tni̱ ji̱n kä di̱tni̱ ji̱n diëëth kä jɛ. Ɛ ŋu duali̱ kɛ jɛ?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Duoth</div>
+            <div class="bubble">
+              <p class="d-en">Because he is angry! He wants to hit me with a chair.</p>
+              <p class="d-nu">Kö jɛn gakɛ! Kä go̱o̱rɛ ɣöö yɔ̱tdɛ ɣä kɛ kɔm.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Maliah</div>
+            <div class="bubble">
+              <p class="d-en">Then you shouldn’t steal his candy!</p>
+              <p class="d-nu">Kä ci̱ alawa dɛ dee kual!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Discussion<span class="local">Diëny Ruaacni̱</span></div>
+    <div class="discussion-grid">
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Why is Duoth hiding in a trashcan?</span>
+          <span class="q-nu">Ɛ ŋu tɔ̱ɔ̱w Duɔth rɔ kɛ jɛ mɔ?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Why shouldn’t you steal things?</span>
+          <span class="q-nu">Ɛ ŋu ci ŋɔak la kuali̱</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">Where is your favorite hiding place?</span>
+          <span class="q-nu">Ɛ gua̱mith la gua̱a̱th tɔ̱wä du min nhɔki̱?</span>
+        </span>
+      </div>
+      <div class="discussion-item">
+        <span class="q-mark">?</span>
+        <span>
+          <span class="q-en">What is another word for “afraid”?</span>
+          <span class="q-nu">“dual” riet dɛ min dɔ̱diɛn ɛ ŋu?</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4 · Lesson 29</span></div>
+</div>
+<!-- ============ LESSON 30 ============ -->
+<div class="book-page" data-matter="body">
+  <div class="lesson-header">
+    <div class="lesson-heading">
+      <span class="lesson-tag">Unit 4</span>
+      <h2 class="lesson-title">Maps 🗺️</h2>
+    </div>
+    <span class="lesson-badge">Lesson 30</span>
+  </div>
+
+  <section class="section">
+    <div class="section-label"><span class="dot"></span>Practice Dialogue<span class="local">Ruac</span></div>
+      <div class="dialogue-group">
+        <div class="chat">
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Pal</div>
+            <div class="bubble">
+              <p class="d-en">Hey, Changkuoth! What are you doing?</p>
+              <p class="d-nu">Ɣɛy, Cäŋkuɔth! Ɛ le̱e̱ŋu lɛli̱?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Changkuoth</div>
+            <div class="bubble">
+              <p class="d-en">I am reading my new book. It has many maps and many interesting stories.</p>
+              <p class="d-nu">Ta̱a̱ kuenä kɛ bok dä min pay ben raar. Tëë kɛ thurɛ ni̱ ti̱ ŋuan kanɛ Cäätni̱ ti gɔw.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Pal</div>
+            <div class="bubble">
+              <p class="d-en">That is a thick book. Does it have a map of Taiwan?</p>
+              <p class="d-nu">Ɛ nɔmɔ ɛ bok mi̱ del del. Tëkɛ thurɛ Taiwan?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Changkuoth</div>
+            <div class="bubble">
+              <p class="d-en">Yes, it has a map of Taiwan and a map of China.</p>
+              <p class="d-nu">Ɣääy, Tëë kɛ thurɛ wec Taywan kɛnɛ thurɛ wec Cayna.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Pal</div>
+            <div class="bubble">
+              <p class="d-en">Does it have a map of America?</p>
+              <p class="d-nu">Tëë kɛ thurɛ wec Mɛrkɛm?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Changkuoth</div>
+            <div class="bubble">
+              <p class="d-en">Yes, it has a map of North America and South America.</p>
+              <p class="d-nu">Ɣää, tëë kɛ thurɛ Rööl Caam Mɛrkɛm kɛnɛ Cuec Mɛrkɛm.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Pal</div>
+            <div class="bubble">
+              <p class="d-en">What countries are in North America?</p>
+              <p class="d-nu">Kɛ wi̱i̱ ti kiɛn te kä Cam Mɛrkɛm?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Changkuoth</div>
+            <div class="bubble">
+              <p class="d-en">Canada, the United States, and Mexico are in North America.</p>
+              <p class="d-nu">Ka-na-da, Yu-nai-tid Ith-tëdth, kɛ Mɛk-thi-kö kaa rɛy Caam Mɛrkɛm.</p>
+            </div>
+          </div>
+          <div class="bubble-row side-a">
+            <div class="bubble-name">Pal</div>
+            <div class="bubble">
+              <p class="d-en">How many countries are in South America?</p>
+              <p class="d-nu">Kɛ wi̱i̱ da̱ŋdi̱ te Cueec Mɛrkɛm?</p>
+            </div>
+          </div>
+          <div class="bubble-row side-b">
+            <div class="bubble-name">Changkuoth</div>
+            <div class="bubble">
+              <p class="d-en">I am not sure. There are many countries in South America. The biggest country in South America is Brazil.</p>
+              <p class="d-nu">Cä kɛ ŋäc. Tëë wi̱i̱ ti̱ ŋuan Cueec Mɛrkɛm. Wec in di̱tni̱ jɛn cueec Mɛrkɛm ɛ Bradhi̱l.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+
+
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Unit 4 · Lesson 30</span></div>
+</div>
+
+<!-- ============ BACK COVER ============ -->
+<div class="book-page" data-matter="back">
+  <div class="cover-page back-cover-page">
+    <div>
+      <div class="cover-mark">KG</div>
+      <div class="cover-kicker">English &amp; Nuer · Language Course</div>
+<p class="back-cover-blurb">Speak Nuer is a conversational course in Thok Nath (Nuer) for English speakers with no prior background in the language. Across four units and thirty lessons, learners move from everyday life through trips, friendships, and weekend adventures, to everyday fun — through paired dialogue, guided discussion, and hands-on sentence patterns rather than rote memorization.</p>      <div class="back-cover-author-block">
+        <div class="back-cover-author-label">About the Author</div>
+        <p class="back-cover-author-bio">Kir Gatdet Reath is a native speaker and teacher of Thok Nath (Nuer), writing Thok Nath to give English-speaking learners a clear, structured path into the language.</p>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <span>Thok Nath</span>
+      <span><strong>4</strong> Units &nbsp;·&nbsp; <strong>30</strong> Lessons</span>
+    </div>
+    <div class="cover-copyright">© 2026 Kir Gatdet Reath. All rights reserved.</div>
+  </div>
+  <div class="page-footer-preview"><span>Thok Nath • English Language Learning</span><span>Back Cover</span></div>
+</div>
+
+</body>
+</html>

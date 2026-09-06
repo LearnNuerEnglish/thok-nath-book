@@ -97,15 +97,15 @@ book_data = {
             {
               "exchanges": [
                 {"s": "Jal","side": "a","en": "Hi, Duop. What is your favorite sport?", "nu":"Malɛ, Duɔ̱p. Ŋar in la nhɔki̱ ɛlɔ̱ŋ ɛ ŋar ŋu?"},
-                {"s": "Duop","side": "b","en": "Hi, Jal. My favorite sport is soccer. I play soccer with my friends.", "nu":"Malɛ, Jal. Ŋar in la nhɔkä ɛlɔ̱ŋ ɛ kurɛ ci̱ökä?"},
-                {"s": "Jal","side": "a","en": "I like basketball. I play basketball with my friends.", "nu":"La nhɔkä ni̱ kurɛ piɛny. La ɣän ɛ ŋar kɛ kurɛ piɛny kɛ mäthni̱ kä."}, 
-                {"s": "Diew","side": "b","en": "I like tennis. I play tennis with my friends.", "nu":"La nhɔkä ni̱ tɛnith. La ɣän ɛ ŋar kɛ tɛnith kɔnɛ mäthni̱ kä." },
-                {"s": "Jal","side": "a","en": "I like soccer. I play soccer with my friends.", "nu":"La nhɔkä ni̱ kurɛ ci̱ökä. La ɣän ɛ ŋar kɛ kurɛ ci̱ökä kɔnɛ mäthni̱ kä."},
-                {"s": "Diew","side": "b","en": "I like basketball, too.", "nu":"La nhɔkä ni̱ kurɛ ɣo̱o̱thä, bä."},
-                {"s": "Jal","side": "a","en": "I like volleyball, too.", "nu":"La nhɔkä ni̱ kurɛ tetdä, bä."},
+                {"s": "Duop","side": "b","en": "Hi, Jal. My favorite sport is soccer. I play soccer with my friends.", "nu":"Malɛ, Jal. Ŋar in la nhɔakä ɛlɔ̱ŋ ɛ kurɛ ci̱ökä?"},
+                {"s": "Jal","side": "a","en": "I like basketball. I play basketball with my friends.", "nu":"La nhɔakä ni̱ kurɛ piɛny. La ɣän ɛ ŋar kɛ kurɛ piɛny kɛ mäthni̱ kä."}, 
+                {"s": "Diew","side": "b","en": "I like tennis. I play tennis with my friends.", "nu":"La nhɔakä ni̱ tɛnith. La ɣän ɛ ŋar kɛ tɛnith kɔnɛ mäthni̱ kä." },
+                {"s": "Jal","side": "a","en": "I like soccer. I play soccer with my friends.", "nu":"La nhɔakä ni̱ kurɛ ci̱ökä. La ɣän ɛ ŋar kɛ kurɛ ci̱ökä kɔnɛ mäthni̱ kä."},
+                {"s": "Diew","side": "b","en": "I like basketball, too.", "nu":"La nhɔakä ni̱ kurɛ ɣo̱o̱thä, bä."},
+                {"s": "Jal","side": "a","en": "I like volleyball, too.", "nu":"La nhɔakä ni̱ kurɛ tetdä, bä."},
                 {"s": "Diew","side": "b","en": "Do you like tennis?", "nu":"Ji̱n la nhɔki̱ tɛnith?"},
-                {"s": "Jal","side": "a","en": "Yes, I like tennis. What about you?", "nu":"ÄäƔ, la nhɔkä ni̱ tɛnith. kä Ji̱n?"},
-                {"s": "Diew","side": "b","en": "I like soccer.", "nu":"La nhɔkä ni̱ kurɛ ci̱ökä."},
+                {"s": "Jal","side": "a","en": "Yes, I like tennis. What about you?", "nu":"ÄäƔ, la nhɔakä ni̱ tɛnith. kä Ji̱n?"},
+                {"s": "Diew","side": "b","en": "I like soccer.", "nu":"La nhɔakä ni̱ kurɛ ci̱ökä."},
                 {"s": "Jal","side": "a","en": "Do you play soccer with your friends?", "nu":"La ji̱n ɛ ŋar kɛ kurɛ ci̱ökä yiɛnɛ mäthni̱ ku?"},
                 {"s": "Diew","side": "b","en": "Yes, I play soccer with my friends.", "nu":"ÄäƔ, la ɣän ɛ ŋar kɛ kurɛ ci̱ökä kɔnɛ mäthni̱ kä."}
               ]
@@ -154,7 +154,7 @@ book_data = {
                 {"s": "Mom", "side": "a", "en": "What are you doing, Nyanene?", "nu": "Ɛ ŋu lɛli̱ mɔ, Nyanɛnɛ?"},
                 {"s": "Nyanene", "side": "b", "en": "I'm counting my money.", "nu": "Ɣän kuɛ̈nä ni yio̱o̱w kä"},
                 {"s": "Mom", "side": "a", "en": "How much do you have?", "nu": "Ti̱i̱ kɛ yio̱w da̱ŋ di̱?"},
-                {"s": "Nyanene", "side": "b", "en": "I have 14 dollars. I don’t have enough to buy a new video game.", "nu": "Ɣän ta̱a̱ kɛ yio̱w da̱ŋ wäl ŋuaan. Ɣän cä tekɛ yio̱w ti̱ ro̱ŋ ti kɔakɛ vi̱diö gëëm."},
+                {"s": "Nyanene", "side": "b", "en": "I have 14 dollars. I don’t have enough to buy a new video game.", "nu": "Ɣän ta̱a̱ kɛ yio̱w da̱ŋ wäl ŋuaan. Ɣän /cä tekɛ yio̱w ti̱ ro̱ŋ ti kɔakɛ vi̱diö gëëm."},
                 {"s": "Mom", "side": "a", "en": "How much do you need?", "nu": "Ji̱n go̱o̱ri̱ yio̱w da̱ŋ di̱?"},
                 {"s": "Nyanene", "side": "b", "en": "I need to save 5 more dollars to buy the video game.", "nu": "Ɣän göörä ɣöö bä yio̱w da̱ŋ dhieec ti̱ kɔ̱kiɛn dol kɛ ɣöö bä kɔk kɛ video game."},
                 {"s": "Mom", "side": "a", "en": "Are you sure you want to spend all of your money?", "nu": "Ɛ thuɔ̱k i̱ go̱o̱ri̱ bi̱ yio̱w ku diaal kɔak?"},
@@ -266,7 +266,7 @@ book_data = {
                 {"s": "Nyakaka", "side": "b", "en": "I went to Gambella with my mother.", "nu": "Ɣän cä wä kä Gämbɛl kɛɛl kɛ maar."},
                 {"s": "Nyapanom", "side": "a", "en": "Wow! I want to go to Gambella.", "nu": "Ɣaywaa! Ɣän göörä wä kä Gämbɛl."},
                 {"s": "Nyakaka", "side": "b", "en": "What did you do there?", "nu": "Ɛŋu mi cu yiɛn ɛ la̱t ɛn wani̱?"},
-                {"s": "Nyapanom", "side": "a", "en": "We played and went shopping. We also went to museum and an amusement park. I like Gambella. Everything is clean and neat.", "nu": "Cu nɛy ŋar kä cu nɛy wä kɔk. Kɔn bä cu nɛy wä guäth kuakni̱ tëë wal kɛnɛ gua̱th kuëri̱. Ɣän nhɔkä Gämbɛl. Ŋɔak diaal gɔwkɛ kä puɔthkɛ."},
+                {"s": "Nyapanom", "side": "a", "en": "We played and went shopping. We also went to museum and an amusement park. I like Gambella. Everything is clean and neat.", "nu": "Cu nɛy ŋar kä cu nɛy wä kɔk. Kɔn bä cu nɛy wä guäth kuakni̱ tëë wal kɛnɛ gua̱th kuëri̱. Ɣän nhɔakä Gämbɛl. Ŋɔak diaal gɔwkɛ kä puɔthkɛ."},
                 {"s": "Nyakaka", "side": "b", "en": "I hope I can go someday.", "nu": "Ɣän guiɛcä jɛ dee ɣän lɛ wä cäŋkɛl."}
               ]
             }

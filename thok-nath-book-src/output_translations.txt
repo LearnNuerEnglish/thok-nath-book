@@ -41,15 +41,15 @@ I want to buy some milk. | Ɣän göörä kɔk kɛ cak.
 You can see monkeys in a zoo. | Ji̱n deri̱ gɔakni̱ nɛn gua̱th le̱e̱ni̱.
 Hi Nyanhial. Your hat is very cute. | Nyɛnhial Maalɛ, kum du gɔaa ɛ ɛlɔ̱ŋ.
 Hi, Duop. What is your favorite sport? | Malɛ, Duɔ̱p. Ŋar in la nhɔki̱ ɛlɔ̱ŋ ɛ ŋar ŋu?
-Hi, Jal. My favorite sport is soccer. I play soccer with my friends. | Malɛ, Jal. Ŋar in la nhɔkä ɛlɔ̱ŋ ɛ kurɛ ci̱ökä?
-I like basketball. I play basketball with my friends. | La nhɔkä ni̱ kurɛ piɛny. La ɣän ɛ ŋar kɛ kurɛ piɛny kɛ mäthni̱ kä.
-I like tennis. I play tennis with my friends. | La nhɔkä ni̱ tɛnith. La ɣän ɛ ŋar kɛ tɛnith kɔnɛ mäthni̱ kä.
-I like soccer. I play soccer with my friends. | La nhɔkä ni̱ kurɛ ci̱ökä. La ɣän ɛ ŋar kɛ kurɛ ci̱ökä kɔnɛ mäthni̱ kä.
-I like basketball, too. | La nhɔkä ni̱ kurɛ ɣo̱o̱thä, bä.
-I like volleyball, too. | La nhɔkä ni̱ kurɛ tetdä, bä.
+Hi, Jal. My favorite sport is soccer. I play soccer with my friends. | Malɛ, Jal. Ŋar in la nhɔakä ɛlɔ̱ŋ ɛ kurɛ ci̱ökä?
+I like basketball. I play basketball with my friends. | La nhɔakä ni̱ kurɛ piɛny. La ɣän ɛ ŋar kɛ kurɛ piɛny kɛ mäthni̱ kä.
+I like tennis. I play tennis with my friends. | La nhɔakä ni̱ tɛnith. La ɣän ɛ ŋar kɛ tɛnith kɔnɛ mäthni̱ kä.
+I like soccer. I play soccer with my friends. | La nhɔakä ni̱ kurɛ ci̱ökä. La ɣän ɛ ŋar kɛ kurɛ ci̱ökä kɔnɛ mäthni̱ kä.
+I like basketball, too. | La nhɔakä ni̱ kurɛ ɣo̱o̱thä, bä.
+I like volleyball, too. | La nhɔakä ni̱ kurɛ tetdä, bä.
 Do you like tennis? | Ji̱n la nhɔki̱ tɛnith?
-Yes, I like tennis. What about you? | ÄäƔ, la nhɔkä ni̱ tɛnith. kä Ji̱n?
-I like soccer. | La nhɔkä ni̱ kurɛ ci̱ökä.
+Yes, I like tennis. What about you? | ÄäƔ, la nhɔakä ni̱ tɛnith. kä Ji̱n?
+I like soccer. | La nhɔakä ni̱ kurɛ ci̱ökä.
 Do you play soccer with your friends? | La ji̱n ɛ ŋar kɛ kurɛ ci̱ökä yiɛnɛ mäthni̱ ku?
 Yes, I play soccer with my friends. | ÄäƔ, la ɣän ɛ ŋar kɛ kurɛ ci̱ökä kɔnɛ mäthni̱ kä.
 I want to buy medicine at the drugstore. | Ɣän göörä kɔk kɛ wäl gua̱a̱th wal.
@@ -73,7 +73,7 @@ What do you want to do this weekend? | Ɛ ŋu go̱o̱ri̱ i̱ bi lɛl kɛ ni̱n 
 What are you doing, Nyanene? | Ɛ ŋu lɛli̱ mɔ, Nyanɛnɛ?
 I'm counting my money. | Ɣän kuɛ̈nä ni yio̱o̱w kä
 How much do you have? | Ti̱i̱ kɛ yio̱w da̱ŋ di̱?
-I have 14 dollars. I don’t have enough to buy a new video game. | Ɣän ta̱a̱ kɛ yio̱w da̱ŋ wäl ŋuaan. Ɣän cä tekɛ yio̱w ti̱ ro̱ŋ ti kɔakɛ vi̱diö gëëm.
+I have 14 dollars. I don’t have enough to buy a new video game. | Ɣän ta̱a̱ kɛ yio̱w da̱ŋ wäl ŋuaan. Ɣän /cä tekɛ yio̱w ti̱ ro̱ŋ ti kɔakɛ vi̱diö gëëm.
 How much do you need? | Ji̱n go̱o̱ri̱ yio̱w da̱ŋ di̱?
 I need to save 5 more dollars to buy the video game. | Ɣän göörä ɣöö bä yio̱w da̱ŋ dhieec ti̱ kɔ̱kiɛn dol kɛ ɣöö bä kɔk kɛ video game.
 Are you sure you want to spend all of your money? | Ɛ thuɔ̱k i̱ go̱o̱ri̱ bi̱ yio̱w ku diaal kɔak?
@@ -128,7 +128,7 @@ I’m fine. Where were you last week? | Wa̱a̱ ɛ gɔaa. Ji̱n ti̱i̱ ni̱kä 
 I went to Gambella with my mother. | Ɣän cä wä kä Gämbɛl kɛɛl kɛ maar.
 Wow! I want to go to Gambella. | Ɣaywaa! Ɣän göörä wä kä Gämbɛl.
 What did you do there? | Ɛŋu mi cu yiɛn ɛ la̱t ɛn wani̱?
-We played and went shopping. We also went to museum and an amusement park. I like Gambella. Everything is clean and neat. | Cu nɛy ŋar kä cu nɛy wä kɔk. Kɔn bä cu nɛy wä guäth kuakni̱ tëë wal kɛnɛ gua̱th kuëri̱. Ɣän nhɔkä Gämbɛl. Ŋɔak diaal gɔwkɛ kä puɔthkɛ.
+We played and went shopping. We also went to museum and an amusement park. I like Gambella. Everything is clean and neat. | Cu nɛy ŋar kä cu nɛy wä kɔk. Kɔn bä cu nɛy wä guäth kuakni̱ tëë wal kɛnɛ gua̱th kuëri̱. Ɣän nhɔakä Gämbɛl. Ŋɔak diaal gɔwkɛ kä puɔthkɛ.
 I hope I can go someday. | Ɣän guiɛcä jɛ dee ɣän lɛ wä cäŋkɛl.
 What did you do yesterday? | Ci̱ ŋu la̱t pan?
 What countries do want to go to? | Kɛ wi̱i̱ tin kiɛn go̱o̱ri̱ wä thi̱n ɔ?
